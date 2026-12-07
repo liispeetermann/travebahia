@@ -16,7 +16,7 @@ const T = (() => {
   /* responsive photo from the PHOTOS library (src/photos.js) */
   function img(key, { cls = "", eager = false, sizes = "100vw", alt } = {}) {
     const ss = PH.srcset(key);
-    return `<img class="${cls}" src="${PH.url(key, 1600)}"${ss ? ` srcset="${ss}" sizes="${sizes}"` : ""} alt="${esc(alt || PH.alt(key))}" width="1600" height="1067" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+    return `<img class="${cls}" src="${PH.url(key, 1600)}"${ss ? ` srcset="${ss}" sizes="${sizes}"` : ""} alt="${esc(alt || PH.alt(key))}"${PH.pos(key) ? ` style="object-position:${PH.pos(key)}"` : ''} width="1600" height="1067" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   }
   const ogImg = (key) => { const u = PH.url(key, 1200, 630); return u.startsWith('/') ? abs(u) : u; };
   const credit = (key) => `<p class="credit">${PH.credit(key)}</p>`;
@@ -287,7 +287,7 @@ ${footer()}
 </section>
 
 <section class="stays-teaser" data-parallax-root>
-  <div class="stays-bg" data-parallax="0.2">${img(STAYS[0].photo, { alt: "" })}</div>
+  <div class="stays-bg" data-parallax="0.2">${img(PHOTO_ASSIGN.home.staysBg || STAYS[0].photo, { alt: "" })}</div>
   <div class="stays-shade"></div>
   <div class="wrap stays-inner reveal"><p class="eyebrow">Where to stay</p><h2 class="display">Where to base yourself.</h2>
   <p>Which beach, which neighborhood, and why — from boutique pousadas to beachfront luxury, compared area by area.</p>

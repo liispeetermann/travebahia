@@ -544,3 +544,11 @@ body.lb-open { overflow: hidden; }
 .inline-photo { overflow: visible; background: none; }
 .inline-photo::after { display: none; }
 .inline-photo figcaption { text-align: center; }
+/* a wide last tile takes the row's height instead of its photo's height */
+.gallery-three .g:last-child:nth-child(3n+2) img { position: absolute; inset: 0; }
+/* lightbox: every photo fits fully on screen, centred, at the largest size that fits */
+.lb { height: 100vh; height: 100dvh; grid-template-rows: minmax(0, 1fr) auto; }
+.lb-stage { height: 100%; overflow: hidden; }
+.lb-stage img { width: auto; height: auto; max-width: calc(100vw - 10rem); max-height: calc(100vh - 9.5rem); max-height: calc(100dvh - 9.5rem); }
+@media (max-width: 700px) { .lb-stage img { max-width: calc(100vw - 1.2rem); max-height: calc(100dvh - 12rem); } }
+@media (max-width: 700px) { .lb-prev, .lb-next { position: fixed; top: auto; bottom: 1rem; translate: none; z-index: 2; } }

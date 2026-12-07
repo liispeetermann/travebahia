@@ -108,7 +108,7 @@ const PHOTOS = {
   LG_fruitstall: ['/photos/fruit-cocktail-stall.jpg', 'Liis', 'A tropical fruit cocktail stall glowing at night'],
   LG_coast: ['/photos/green-coast-rocks.jpg', 'Liis', 'Green countryside and a stone wall under a stormy sky'],
   LG_stew: ['/photos/seafood-stew-pot.jpg', 'Liis', 'A clay pot of seafood stew'],
-  LG_selfie: ['/photos/liis-gleb-selfie.jpg', 'Liis', 'Liis and Gleb, the travelers behind TravelBahia'],
+  LG_selfie: ['/photos/liis-gleb-selfie.jpg', 'Liis', 'Liis and Gleb, the travelers behind TravelBahia', '50% 30%'],
   LG_cheers: ['/photos/cheers-drinks.jpg', 'Liis', 'Cheers with two cocktails'],
   LG_leaves: ['/photos/red-tropical-leaves.jpg', 'Liis', 'Bright red tropical leaves in a pousada garden'],
   LG_jungle: ['/photos/jungle-window.jpg', 'Liis', 'A window framing lush jungle green'],
@@ -203,6 +203,25 @@ const PHOTOS = {
   LG_pizza: ['/photos/pizza-night.jpg', 'Liis', 'Pizza night — Brazilians love their pizza'],
   LG_nightrocks: ['/photos/night-rocks-lights.jpg', 'Liis', 'Rocks and village lights on the shore at night'],
   LG_selfie2: ['/photos/liis-gleb-selfie-2.jpg', 'Liis', 'Liis and Gleb out exploring'],
+  LG_jungle2: ['/photos/liis-gleb-jungle.jpg', 'Liis', 'Liis and Gleb in the jungle at golden hour'],
+  // 4th value = focal point (object-position), so crops centre on faces / the subject
+  LG_reddress: ['/photos/liis-red-dress-promenade.jpg', 'Liis', 'Liis on the seafront promenade at night, with a hand-carved souvenir', '55% 38%'],
+  LG_cove: ['/photos/jungle-cove-view.jpg', 'Liis', 'A turquoise cove glimpsed through the jungle', '60% 55%'],
+  LG_floating: ['/photos/gleb-floating-shallows.jpg', 'Liis', 'Gleb floating in the warm shallows, with the floating bars behind', '55% 52%'],
+  LG_swimming: ['/photos/gleb-swimming-jungle.jpg', 'Liis', 'Gleb swimming below a jungle-covered shore', '45% 60%'],
+  LG_busselfie: ['/photos/liis-gleb-bus-station.jpg', 'Liis', 'Liis and Gleb at the bus station, ready for the next leg', '45% 58%'],
+  LG_nightout: ['/photos/liis-gleb-night-out.jpg', 'Liis', 'Liis and Gleb on a warm night out', '35% 40%'],
+  LG_jewelryliis: ['/photos/liis-jewelry-stall.jpg', 'Liis', 'Liis browsing necklaces at a street fair jewelry stall', '30% 45%'],
+  LG_dressliis: ['/photos/liis-dress-stall.jpg', 'Liis', 'Liis looking through tropical-print dresses at a street fair stall', '100% 50%'],
+  LG_jewelrytrays: ['/photos/market-jewelry-trays.jpg', 'Liis', 'Trays of silver rings, stone earrings and bead necklaces at a street fair', '50% 60%'],
+  LG_jewelrystall: ['/photos/market-jewelry-stall.jpg', 'Liis', 'Bracelets, rings and hundreds of earrings on a striped market stall', '50% 55%'],
+  LG_earrings: ['/photos/market-earrings-necklaces.jpg', 'Liis', 'Colorful bead necklaces and statement earrings at a street fair', '45% 50%'],
+  LG_liqueurs: ['/photos/market-homemade-liqueurs.jpg', 'Liis', 'Bottles of homemade Bahian liqueur — passion fruit, chocolate, peanut, coffee and cupuaçu — at a street fair', '50% 45%'],
+  LG_sandbar: ['/photos/morro-sandbar-low-tide.jpg', 'Liis', 'Gleb on a wide sandbar at low tide in Morro de São Paulo', '50% 55%'],
+  LG_goldcliffs: ['/photos/morro-golden-cliffs.jpg', 'Liis', 'Golden evening light on the clay cliffs above a quiet beach in Morro de São Paulo', '40% 45%'],
+  LG_farol: ['/photos/farol-da-barra-sunset.jpg', 'Liis', 'Sunset at the Farol da Barra, with crowds gathering on the grass to watch', '50% 45%'],
+  LG_barracove: ['/photos/barra-rocky-cove.jpg', 'Liis', 'A snorkeler in the clear water of a rocky cove on Barra’s seafront', '50% 45%'],
+  LG_glebwall: ['/photos/gleb-seafront-wall.jpg', 'Liis', 'Gleb on the seafront wall above the tide pools in Salvador', '60% 55%'],
   LG_shrimp2: ['/photos/shrimp-pineapple-2.jpg', 'Liis', 'Shrimp served in pineapples, ready to share'],
   // Pexels (pexels.com/license — free to use)
   PX_cheese: ['pexels:8751408', 'Anastasia Belousova', 'Golden grilled cheese — just like the queijo coalho sold on Bahia’s beaches'],
@@ -384,7 +403,7 @@ const PHOTOS = {
    Rule: every photo is used once across the site. Cards and teasers that link to a page show that
    page's own hero photo. The build prints a warning if a photo is placed twice. */
 const PHOTO_ASSIGN = {
-  home: { hero: 'M2', storyBg: 'LG_boats', ourLens: ['LG_caips', 'LG_bluebeach', 'LG_shrimp', 'LG_facade', 'LG_fruitstall', 'LG_waves', 'LG_fisher', 'LG_caipview', 'LG_hammocks', 'LG_lowtide'] },
+  home: { hero: 'M2', storyBg: 'LG_boats', staysBg: 'M1', ourLens: ['LG_caips', 'LG_bluebeach', 'LG_shrimp', 'LG_facade', 'LG_fruitstall', 'LG_waves', 'LG_fisher', 'LG_caipview', 'LG_hammocks', 'LG_lowtide'] },
   underwater: ['U14', 'U4', 'U8', 'C2', 'U5', 'W2', 'U3', 'U9', 'U13', 'U21'],
   pages: { destinations: 'BB8', blog: 'BB14', stays: 'BB4', collaborations: 'K5', notFound: 'BB13' },
   destinations: {
@@ -402,7 +421,7 @@ const PHOTO_ASSIGN = {
     'portuguese-phrases-for-brazil': { photo: 'R3' },
     'beach-day-in-bahia-like-a-local': { photo: 'LG_chairs', gallery: ['LG_tables', 'LG_woodboats', 'LG_beachtree', 'LG_sunglasses', 'BB7'] },
     'brazil-by-bus-leito': { photo: 'LG_busleito' },
-    'markets-bargaining-prices-brazil': { photo: 'LG_cushions', gallery: ['LG_fair', 'LG_stall', 'LG_yellowgarden', 'LG_hangbags', 'LG_bagshelves', 'LG_textiles', 'LG_boutique', 'LG_ceramics', 'LG_sausages'] },
+    'markets-bargaining-prices-brazil': { photo: 'LG_cushions', gallery: ['LG_jewelryliis', 'LG_dressliis', 'LG_jewelrytrays', 'LG_jewelrystall', 'LG_earrings', 'LG_liqueurs', 'LG_fair', 'LG_stall', 'LG_yellowgarden', 'LG_hangbags', 'LG_bagshelves', 'LG_textiles', 'LG_boutique', 'LG_ceramics', 'LG_sausages'] },
     'is-bahia-safe-for-american-tourists': { photo: 'S1', gallery: ['K1', 'K2', 'K6', 'BB11', 'E17', 'E12', 'SB6', 'E22'] },
     'salvador-to-morro-de-sao-paulo': { photo: 'F4' },
     'brazil-visa-for-us-citizens': { photo: 'S10' },
@@ -413,49 +432,32 @@ const PHOTO_ASSIGN = {
     'bahia-10-day-itinerary': { photo: 'M8' },
   },
   stays: {
-    'where-to-stay-morro-de-sao-paulo': { photo: 'M1', hotelPhotos: [], gallery: ['LG_juice', 'LG_leaves', 'LG_fruittree'] },
-    'best-boutique-hotels-salvador': { photo: 'SB1', hotelPhotos: [], gallery: ['LG_glebcafe', 'LG_nightbeach', 'LG_yellowwall', 'LG_shopstreet', 'SB4', 'SB7', 'SB9'] },
+    'where-to-stay-morro-de-sao-paulo': { photo: 'M1', hotelPhotos: [], gallery: ['LG_leaves', 'LG_fruittree'] },
+    'best-boutique-hotels-salvador': { photo: 'SB1', hotelPhotos: [], gallery: ['LG_glebcafe', 'LG_nightbeach', 'LG_yellowwall', 'LG_shopstreet'] },
   },
-  about: { hero: 'BB9', couple: 'LG_selfie', portrait: 'LG_selfie', gallery: ['LG_cacao2', 'LG_cacao1', 'LG_nightselfie', 'LG_liistree', 'LG_bougainvillea', 'LG_handtree', 'LG_forest'] },
+  about: { hero: 'BB9', couple: 'LG_jungle2', portrait: 'LG_selfie', gallery: ['LG_selfie', 'LG_cacao2', 'LG_cacao1', 'LG_nightselfie', 'LG_liistree', 'LG_bougainvillea', 'LG_handtree', 'LG_forest', 'LG_reddress', 'LG_cove', 'LG_floating', 'LG_swimming', 'LG_busselfie', 'LG_nightout'] },
 };
 
 /* ---------- photos placed right after a specific section (by its heading) ---------- */
 const SECTION_PHOTOS = {
   // stay guides
   'where-to-stay-morro-de-sao-paulo': {
-    'How Morro is laid out': ['BB1'],
+    'How Morro is laid out': ['LG_cove'],
     'What TripAdvisor reviewers say about staying in Morro': ['LG_room'],
     'Village center: value and convenience': ['LG_street'],
-    'Primeira and Segunda Praia: in the middle of it all': ['MS1'],
-    'Terceira Praia: the best all-rounder': ['P3'],
-    'Quarta Praia: quiet, space and luxury': ['E5'],
+    'Primeira and Segunda Praia: in the middle of it all': ['LG_sandbar'],
     'Gamboa: the quiet side': ['LG_hills'],
-    'Who should stay where': ['MS2'],
-    'Choosing your room: what to ask before booking': ['P1'],
     'What you get at each price level': ['LG_breakfast'],
-    'How many nights to stay': ['P4'],
-    'Seasons and prices': ['P2'],
+    'Seasons and prices': ['LG_goldcliffs'],
     'Eating near your pousada': ['LG_mango'],
     'Arriving with luggage': ['LG_lane'],
-    'Money and daily costs': ['LG_cooler'],
   },
   'best-boutique-hotels-salvador': {
-    'How Salvador is laid out': ['BB15'],
-    'What TripAdvisor reviewers say about staying in Salvador': ['SB2'],
-    'Barra: the best base for a first trip': ['SB3'],
-    'Ondina: quieter seafront': ['SB11'],
-    'Rio Vermelho: food, music and local life': ['SB10'],
-    'Santo Antônio Além do Carmo: romance and views': ['SB14'],
-    'The Pelourinho: full immersion': ['S21'],
+    'What TripAdvisor reviewers say about staying in Salvador': ['LG_barracove'],
+    'Barra: the best base for a first trip': ['LG_farol'],
     'Boutique hotels: what to look for': ['LG_lunch'],
-    'Itapuã and the northern beaches': ['SB5'],
-    'Pituba and modern districts': ['SB12'],
-    'Who should stay where': ['LG_neonbeer'],
+    'Who should stay where': ['LG_glebwall'],
     'Getting around from each neighborhood': ['LG_tree'],
-    'How long to stay — and splitting your stay': ['SB8'],
-    'Seasons, festivals and prices': ['SB13'],
-    'Where to stay for Carnival': ['K4'],
-    'Eating near your hotel': ['E20'],
     'Safety tips by neighborhood': ['LG_square'],
   },
   // articles
@@ -486,6 +488,7 @@ const SECTION_PHOTOS = {
     'Seat classes explained': ['LG_busseat'],
     'Key routes from Salvador': ['C20'],
     'How to book': ['LG_coffeebread'],
+    'Salvador’s bus station': ['LG_busselfie'],
     'Stops along the way': ['LG_busstation'],
     'What to bring': ['LG_cafepastry'],
     'Safety on the road': ['LG_foodcourt'],
@@ -604,6 +607,7 @@ const PH = (() => {
   };
   const srcset = (key) => isLocal(PHOTOS[key][0]) ? `${PHOTOS[key][0].replace('/photos/', '/photos/sm/')} 1000w, ${PHOTOS[key][0]} 1800w` : [640, 1080, 1600, 2400].map((w) => `${url(key, w)} ${w}w`).join(', ');
   const alt = (key) => PHOTOS[key][2];
+  const pos = (key) => PHOTOS[key][3] || '';
   const credit = (key) => {
     const [id, handle] = PHOTOS[key];
     if (isLocal(id)) return `Photo: ${handle}`;
@@ -616,5 +620,5 @@ const PH = (() => {
   ARTICLES.forEach((a) => Object.assign(a, H.articles[a.slug]));
   STAYS.forEach((s) => Object.assign(s, H.stays[s.slug]));
   DESTINATIONS.concat(ARTICLES, STAYS).forEach((x) => { x.sectionPhotos = SECTION_PHOTOS[x.slug] || {}; });
-  return { url, srcset, alt, credit };
+  return { url, srcset, alt, credit, pos };
 })();
