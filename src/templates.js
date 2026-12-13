@@ -299,7 +299,7 @@ ${footer()}
     ['Flip &amp; listen', `${LEARN.level1.reduce((n, t) => n + t.phrases.length, 0)} travel phrases on flashcards, each with audio in Portuguese and English and an easy pronunciation guide.`],
     ['Learn by situation', `${LEARN.level1.length} topics you’ll really need: greetings, food and drinks, the beach, buses and boats, shopping, emergencies and Bahian slang.`],
     ['Test yourself', 'Pick the right answer from three choices and see instantly if you’re right, with the correct phrase and its pronunciation every time.'],
-    ['Grammar made simple', `${LEARN.level2.length} short lessons, from ser vs. estar to the past tense, each with a clear explanation and 5 practice sessions of 15 questions.`],
+    ['Grammar made simple', `${LEARN.level2.length} short lessons, from the 12 most common verbs to the past tense, each with a clear explanation and practice sessions of 15 questions.`],
     ['Remember it longer', 'Smart review brings each phrase back just before you’d forget it, so a few minutes a day goes a long way.'],
     ['Free and private', 'No sign-up and no ads. Your progress, streak and XP are saved on your own device.'],
   ].map(([h, p], i) => `<article class="learn-benefit reveal" style="--i:${i}"><span class="learn-benefit-n">0${i + 1}</span><h3>${h}</h3><p>${p}</p></article>`).join('')}</div>
@@ -506,7 +506,7 @@ ${pageHero({ item: s, eyebrow: 'Where to stay · ' + d.name, title: s.title, led
   function learnPortuguese() {
     const path = '/learnportuguese';
     const phrases = LEARN.level1.reduce((n, t) => n + t.phrases.length, 0);
-    const desc = `Learn Brazilian Portuguese free: ${phrases} travel phrases on flashcards with audio, quick tests with instant right/wrong answers, and ${LEARN.level2.length} short grammar lessons with 5 practice sessions each.`;
+    const desc = `Learn Brazilian Portuguese free: ${phrases} travel phrases on flashcards with audio, quick tests with instant right/wrong answers, and ${LEARN.level2.length} short grammar lessons with practice sessions, including the 12 most common verbs.`;
     const staticList = LEARN.level1.map((t) => `<h2>${t.title}</h2><ul>${t.phrases.map(([pt, en]) => `<li><strong lang="pt-BR">${esc(pt)}</strong> — ${esc(en)}</li>`).join('')}</ul>`).join('') + `<h2>Grammar lessons</h2><ul>${LEARN.level2.map((u) => `<li>${u.title}: ${u.blurb}</li>`).join('')}</ul>`;
     const body = `<section class="learn-page" id="learn-top">
   <div class="learn-wrap">

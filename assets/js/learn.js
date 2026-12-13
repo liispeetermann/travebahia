@@ -111,6 +111,7 @@
   /* Level 2: five practice sets of 15 per lesson; a lesson counts as done when every set scores 70%+ */
   const setsOf = (u) => (u.sets && u.sets.length ? u.sets : [u.exercises]);
   const setBest = (u, i) => S.units[`${u.id}#${i + 1}`];
+  const setTitle = (u, i) => (u.setNames ? u.setNames[i][0] : `Practice ${i + 1}`);
   const unitProgress = (u) => { const sets = setsOf(u); return Math.round(100 * sets.filter((_, i) => (setBest(u, i) || 0) >= 70).length / sets.length); };
 
   /* ---------------- small UI pieces ---------------- */
@@ -126,7 +127,7 @@
       return `${statsRow()}
       <div class="lc-grid lc-grid-2">
         <a class="lc-card lc-level" href="#/level1"><span class="lc-tag">Level 1</span><h3>Phrases by topic</h3><p>${topics.length} topics · ${allCards().length} phrases for greetings, food, the beach, getting around and more.</p>${bar(Math.round(100 * allCards().filter(learned).length / allCards().length))}<span class="lc-go">Start →</span></a>
-        <a class="lc-card lc-level lc-level-2" href="#/level2"><span class="lc-tag">Level 2</span><h3>Grammar exercises</h3><p>${units.length} short lessons, each with 5 practice sessions of 15 questions: ser vs. estar, verbs, questions, the past and more.</p>${bar(Math.round(units.reduce((n, u) => n + unitProgress(u), 0) / units.length))}<span class="lc-go">Start →</span></a>
+        <a class="lc-card lc-level lc-level-2" href="#/level2"><span class="lc-tag">Level 2</span><h3>Grammar exercises</h3><p>${units.length} short lessons with practice sessions of 15 questions: the most common verbs, ser vs. estar, questions, the past and more.</p>${bar(Math.round(units.reduce((n, u) => n + unitProgress(u), 0) / units.length))}<span class="lc-go">Start →</span></a>
       </div>
       ${canSpeak ? '' : '<div class="lc-card lc-note">Your browser doesn’t support spoken audio. Try Chrome, Safari or Edge to hear the phrases.</div>'}`;
     },
@@ -163,7 +164,7 @@
     },
 
     level2() {
-      return `${back('#/', 'Home')}<div class="lc-head"><span class="lc-tag lc-tag-2">Level 2</span><h2>Grammar exercises</h2><p>Each lesson starts with a short explanation card, then 5 practice sessions of 15 questions. Every question has three choices.</p></div>
+      return `${back('#/', 'Home')}<div class="lc-head"><span class="lc-tag lc-tag-2">Level 2</span><h2>Grammar exercises</h2><p>Each lesson starts with a short explanation card, then practice sessions of 15 questions. Every question has three choices.</p></div>
       <div class="lc-grid">${units.map((u, i) => { const done = setsOf(u).filter((_, k) => (setBest(u, k) || 0) >= 70).length; return `<a class="lc-card lc-topic lc-unit" href="#/unit/${u.id}"><span class="lc-num">${i + 1}</span><h3>${esc(u.title)}</h3><p>${esc(u.blurb)}</p><div class="lc-meta"><span>${setsOf(u).length} × ${setsOf(u)[0].length} questions</span><span>${done} / ${setsOf(u).length} passed</span></div>${bar(unitProgress(u))}</a>`; }).join('')}</div>`;
     },
 
@@ -172,8 +173,8 @@
       const sets = setsOf(u);
       return `${back('#/level2', 'All lessons')}<div class="lc-head"><span class="lc-tag lc-tag-2">Level 2</span><h2>${esc(u.title)}</h2></div>
       <div class="lc-card lc-lesson">${u.lesson}</div>
-      <h3 class="lc-sub">Practice sessions</h3>
-      <div class="lc-grid lc-grid-sets">${sets.map((set, i) => { const best = setBest(u, i); return `<a class="lc-card lc-topic lc-set ${best >= 70 ? 'is-passed' : ''}" href="#/practice/${u.id}/${i + 1}"><span class="lc-num">${i + 1}</span><h3>Practice ${i + 1}</h3><div class="lc-meta"><span>${set.length} questions</span>${best !== undefined ? `<span>Best: ${best}%</span>` : '<span>Not started</span>'}</div>${bar(best || 0)}<span class="lc-go">${best !== undefined ? 'Practice again →' : 'Start →'}</span></a>`; }).join('')}</div>`;
+      <h3 class="lc-sub">${u.setNames ? 'Practice each verb' : 'Practice sessions'}</h3>
+      <div class="lc-grid lc-grid-sets">${sets.map((set, i) => { const best = setBest(u, i); return `<a class="lc-card lc-topic lc-set ${best >= 70 ? 'is-passed' : ''}" href="#/practice/${u.id}/${i + 1}"><span class="lc-num">${i + 1}</span><h3>${esc(setTitle(u, i))}</h3>${u.setNames ? `<p>${esc(u.setNames[i][1])}</p>` : ''}<div class="lc-meta"><span>${set.length} questions</span>${best !== undefined ? `<span>Best: ${best}%</span>` : '<span>Not started</span>'}</div>${bar(best || 0)}<span class="lc-go">${best !== undefined ? 'Practice again →' : 'Start →'}</span></a>`; }).join('')}</div>`;
     },
 
     practice(id, n) {
@@ -308,8 +309,8 @@
     store[key] = Math.max(store[key] || 0, pct); save();
     const msg = pct === 100 ? 'Perfect score — impressive!' : pct >= 70 ? 'Great job — you’ve got this.' : 'Good start. Read the lesson card and try again.';
     const retry = kind === 'test' ? `#/test/${key}?dir=${s.dir}` : `#/practice/${s.unit.id}/${s.set}`;
-    const nextSet = kind === 'practice' && s.set < setsOf(s.unit).length ? `<a class="btn btn-dark" href="#/practice/${s.unit.id}/${s.set + 1}">Practice ${s.set + 1} →</a>` : '';
-    return `<div class="lc-card lc-done"><span class="lc-tag">${kind === 'test' ? 'Test' : `Practice ${s.set}`} complete</span><h2>${s.right} / ${s.deck.length} correct</h2><div class="lc-score" style="--p:${pct}"><span>${pct}%</span></div><p>${msg}</p><div class="lc-actions"><a class="btn btn-sun" href="${retry}">Try again</a>${nextSet}<a class="btn btn-ghost-dark" href="${s.back}">Back</a></div></div>`;
+    const nextSet = kind === 'practice' && s.set < setsOf(s.unit).length ? `<a class="btn btn-dark" href="#/practice/${s.unit.id}/${s.set + 1}">${esc(setTitle(s.unit, s.set))} →</a>` : '';
+    return `<div class="lc-card lc-done"><span class="lc-tag">${kind === 'test' ? 'Test' : esc(setTitle(s.unit, s.set - 1))} complete</span><h2>${s.right} / ${s.deck.length} correct</h2><div class="lc-score" style="--p:${pct}"><span>${pct}%</span></div><p>${msg}</p><div class="lc-actions"><a class="btn btn-sun" href="${retry}">Try again</a>${nextSet}<a class="btn btn-ghost-dark" href="${s.back}">Back</a></div></div>`;
   }
 
   function next() {

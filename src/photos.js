@@ -562,9 +562,7 @@ const SECTION_PHOTOS = {
     'Day 1: Arrive in Salvador': ['S9'],
     'Day 2: The historic center': ['DR2'],
     'Day 3: Bonfim, Ribeira and the Dique': ['S35'],
-    'Days 5–7: Morro, Boipeba and the pools': ['B12'],
-    'Days 8–10, Option A: Chapada Diamantina': ['C23'],
-    'Days 8–10, Option B: Itacaré': ['I15'],
+    'Days 5–9: Slow days in Morro': ['B12'],
   },
   // destinations
   'salvador': {

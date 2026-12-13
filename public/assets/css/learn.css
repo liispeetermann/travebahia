@@ -172,3 +172,18 @@ a.lc-card:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -26px rgb
 
 /* page intro shows only on the app home view */
 .learn-title[hidden] { display: none; }
+
+/* "most common verbs" lesson: one fold-out card per verb */
+.lc-verbs { display: grid; gap: .6rem; margin-top: 1.2rem; }
+.lc-verb { border: 1px solid var(--line); border-radius: 16px; background: #fff; overflow: hidden; }
+.lc-verb summary { display: flex; align-items: baseline; gap: .7rem; padding: .9rem 1.1rem; cursor: pointer; list-style: none; }
+.lc-verb summary::-webkit-details-marker { display: none; }
+.lc-verb summary::after { content: '+'; margin-left: auto; font-size: 1.3rem; line-height: 1; color: var(--ink-2); }
+.lc-verb[open] summary::after { content: '–'; }
+.lc-verb summary b { font-size: 1.15rem; }
+.lc-verb summary span:not(.lc-verb-n) { color: var(--ink-2); font-size: .95rem; }
+.lc-verb-n { font-size: .8rem; color: var(--ink-2); min-width: 1.2em; }
+.lc-verb-body { padding: 0 1.1rem 1rem; }
+.lc-verb-body table { max-width: 420px; }
+.lc-verb-tip { font-size: .92rem; background: #fff8e8; border-radius: 10px; padding: .6rem .8rem; }
+.lc-set p { margin: .1rem 0 .4rem; font-size: .9rem; color: var(--ink-2); }
