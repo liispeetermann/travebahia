@@ -3,6 +3,19 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* opened straight from disk (file://): clean links like "destinations/salvador" point at the .html files */
+  if (location.protocol === 'file:') {
+    $$('a[href]').forEach((a) => {
+      const raw = a.getAttribute('href');
+      if (/^(?:[a-z]+:|#|\/\/)/i.test(raw)) return;
+      const [path, hash] = raw.split('#');
+      let out = path;
+      if (out === '' || out === '.' || out === './' || out.endsWith('/')) out = (out === '.' ? './' : out) + 'index.html';
+      else if (!/\.[a-z0-9]+$/i.test(out.split('/').pop())) out += '.html';
+      a.setAttribute('href', out + (hash !== undefined ? '#' + hash : ''));
+    });
+  }
   const finePointer = matchMedia('(pointer: fine)').matches;
 
   /* header: solid after scroll, hide on scroll down */

@@ -14,7 +14,7 @@ The built website lives at the **top level of this folder** (`index.html`, `blog
 - Everything else at the top level is generated. The build only replaces files listed in the hidden `.generated` file, so your source and git files are safe.
 - `CNAME` tells GitHub Pages to serve the site at travelbahia.com.
 - If you have Node.js, `node build-node.js` does the same build.
-- Local preview server: `perl tools/serve.pl 8081` then open http://localhost:8081.
+- **Preview everything in your browser:** double-click `preview.command` in this folder. It rebuilds the site, starts a local server and opens http://localhost:8081. Keep its window open while you browse; close it to stop. (Same thing by hand: `./build.sh` then `perl tools/serve.pl 8081`.)
 
 ## Where things live
 
@@ -24,6 +24,8 @@ The built website lives at the **top level of this folder** (`index.html`, `blog
 | Destinations (Salvador, Morro de São Paulo, Chapada…) | `src/content-destinations.js` |
 | Journal articles | `src/content-articles.js` |
 | Hotel and pousada (affiliate) guides | `src/content-stays.js` |
+| Learn Portuguese app (phrases by topic, grammar lessons) | `src/content-learn.js` → page at `/learnportuguese`, app code in `public/assets/js/learn.js`, styles in `public/assets/css/learn.css` |
+| Learn Portuguese audio (Amazon Polly recordings) | run `tools/make-audio.sh` after adding phrases — see the top of that script; files go to `public/assets/audio/` |
 | Photo library + which photo goes where | `src/photos.js` |
 | Interactive map | `src/art.js` (`bahiaMap`) |
 | Page templates + JSON-LD structured data | `src/templates.js` |

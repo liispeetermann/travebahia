@@ -28,7 +28,8 @@ const CONFIG = {
     ['Destinations', '/destinations/'],
     ['Journal', '/blog/'],
     ['Where to Stay', '/stays/'],
-    ['Safety', '/blog/is-bahia-safe-for-american-tourists/'],
+    ['Safety', '/blog/is-bahia-safe-for-american-tourists'],
     ['About', '/about'],
+    ['Learn Portuguese', '/learnportuguese', 'cta'],
   ],
 };

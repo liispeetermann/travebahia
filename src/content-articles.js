@@ -108,7 +108,7 @@ const ARTICLES = [
         ['Véi', 'vay', 'Dude, buddy'],
         ['Beleza?', 'beh-LEH-zah', 'All good? / OK? (also a reply: “beleza!”)'],
       ]) + '<p>Bahians speak with a warm, slow, sing-song rhythm — and they love it when visitors try a little slang.</p>' },
-      { h: 'Our tips for getting by', html: '<ul><li>Download <strong>Google Translate’s offline Portuguese</strong> pack and use the camera mode for menus.</li><li>Learn the numbers 1–10 (um, dois, três, quatro, cinco, seis, sete, oito, nove, dez) for prices.</li><li>Smile, slow down and use gestures — Brazilians are patient and expressive.</li><li>A thumbs-up is the all-purpose “thanks / OK / all good” in Brazil.</li><li>Don’t worry about mistakes: any attempt is appreciated.</li></ul>' },
+      { h: 'Our tips for getting by', html: '<ul><li><strong>Practice before you go</strong> with our free <a href="/learnportuguese">Learn Portuguese flashcards, audio and exercises</a>.</li><li>Download <strong>Google Translate’s offline Portuguese</strong> pack and use the camera mode for menus.</li><li>Learn the numbers 1–10 (um, dois, três, quatro, cinco, seis, sete, oito, nove, dez) for prices.</li><li>Smile, slow down and use gestures — Brazilians are patient and expressive.</li><li>A thumbs-up is the all-purpose “thanks / OK / all good” in Brazil.</li><li>Don’t worry about mistakes: any attempt is appreciated.</li></ul>' },
     ],
     faqs: [
       { q: 'Do people speak English in Bahia?', a: 'English is limited outside upscale hotels and tour companies. Learning basic Portuguese greetings, numbers and phrases like “quanto custa?” (how much?) and “onde fica…?” (where is…?) makes travel much easier.' },

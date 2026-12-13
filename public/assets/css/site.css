@@ -552,3 +552,39 @@ body.lb-open { overflow: hidden; }
 .lb-stage img { width: auto; height: auto; max-width: calc(100vw - 10rem); max-height: calc(100vh - 9.5rem); max-height: calc(100dvh - 9.5rem); }
 @media (max-width: 700px) { .lb-stage img { max-width: calc(100vw - 1.2rem); max-height: calc(100dvh - 12rem); } }
 @media (max-width: 700px) { .lb-prev, .lb-next { position: fixed; top: auto; bottom: 1rem; translate: none; z-index: 2; } }
+/* "Learn Portuguese" as a button in the top bar */
+.nav-links { align-items: center; }
+.nav-links a.nav-cta { padding: .55rem 1.15rem; border-radius: 999px; background: linear-gradient(135deg, var(--sun), var(--sun-2)); color: #1d0f05; font-weight: 600; box-shadow: 0 10px 24px -12px rgba(255, 122, 77, .9); transition: transform .25s var(--ease), box-shadow .25s; }
+.nav-links a.nav-cta::after { display: none; }
+.nav-links a.nav-cta:hover { color: #1d0f05; transform: translateY(-1px); box-shadow: 0 14px 28px -12px rgba(255, 122, 77, 1); }
+.nav-links a.nav-cta[aria-current] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--sun); }
+@media (max-width: 860px) { .nav-links a.nav-cta { font: 600 1.3rem/1 var(--sans); padding: 1rem 1.8rem; margin-top: .6rem; } }
+
+/* ---------- homepage: Learn Portuguese ---------- */
+.learn-home { padding: clamp(4.5rem, 9vw, 7rem) 0; background: linear-gradient(180deg, var(--sand) 0%, #fff4ea 100%); overflow: hidden; }
+.learn-home-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.learn-home .display { max-width: 15ch; margin-bottom: 1.2rem; }
+.learn-home-lede { font-size: 1.1rem; color: var(--ink-2); max-width: 36rem; }
+.learn-home-ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+.learn-demo { position: relative; min-height: 330px; }
+.learn-demo-card { position: absolute; inset: 0; margin: auto; width: min(360px, 100%); height: 260px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(11, 47, 74, .55); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; text-align: center; padding: 1.5rem; }
+.learn-demo-card span { font: 700 .7rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--sun); }
+.learn-demo-card b { font: 600 2.4rem/1.1 var(--serif); color: var(--ink); }
+.learn-demo-card i, .learn-demo-card em { font-size: .9rem; color: var(--teal); }
+.learn-demo-card em { font-style: normal; color: var(--ink-2); }
+.learn-demo-back { transform: translate(28px, -26px) rotate(6deg); background: linear-gradient(160deg, #f1fbfa, #fff); }
+.learn-demo-front { transform: rotate(-3deg); animation: learn-float 6s ease-in-out infinite; }
+.learn-demo-grades { display: flex; gap: .4rem; margin-top: .6rem; }
+.learn-demo-grades small { padding: .35rem .6rem; border-radius: 10px; border: 1px solid var(--line); font-weight: 600; font-size: .75rem; }
+.learn-demo-grades small:nth-child(1) { color: #c0392b; } .learn-demo-grades small:nth-child(2) { color: #c47a12; } .learn-demo-grades small:nth-child(3) { color: #138a5e; } .learn-demo-grades small:nth-child(4) { color: var(--ocean-2); }
+@keyframes learn-float { 50% { transform: rotate(-3deg) translateY(-10px); } }
+.learn-benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.learn-benefit { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem 1.7rem; box-shadow: 0 18px 40px -30px rgba(11, 47, 74, .45); }
+.learn-benefit h3 { font-size: 1.3rem; margin-bottom: .4rem; }
+.learn-benefit p { color: var(--ink-2); margin: 0; font-size: .98rem; }
+.learn-benefit-n { display: inline-block; font: 600 .8rem/1 var(--sans); letter-spacing: .12em; color: var(--sun); margin-bottom: .8rem; }
+@media (max-width: 900px) { .learn-home-grid { grid-template-columns: 1fr; } .learn-benefits { grid-template-columns: 1fr 1fr; } .learn-demo { min-height: 300px; } }
+@media (max-width: 560px) { .learn-benefits { grid-template-columns: 1fr; } .learn-demo-card b { font-size: 2rem; } }
+@media (prefers-reduced-motion: reduce) { .learn-demo-front { animation: none; } }
+/* the header blur would trap the full-screen phone menu inside the header strip once scrolled */
+.nav-open .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; }

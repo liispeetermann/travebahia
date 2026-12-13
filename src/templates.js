@@ -34,7 +34,7 @@ const T = (() => {
 
   /* ---------------- shared chrome ---------------- */
   function header(path) {
-    const links = C.nav.map(([label, href]) => `<li><a href="${href}"${path.startsWith(href) && href !== '/' ? ' aria-current="page"' : ''}>${label}</a></li>`).join('');
+    const links = C.nav.map(([label, href, kind]) => `<li><a href="${href}"${kind === 'cta' ? ' class="nav-cta"' : ''}${path.startsWith(href) && href !== '/' ? ' aria-current="page"' : ''}>${label}</a></li>`).join('');
     return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header" data-header>
   <a class="logo" href="/" aria-label="${C.name} home"><span class="logo-mark" aria-hidden="true"></span><span>Travel<b>Bahia</b></span></a>
@@ -71,7 +71,7 @@ const T = (() => {
 </footer>`;
   }
 
-  function layout({ title, description, path, image, imageAlt, schema = [], body, noindex = false, type = 'website', article = null, bodyClass = '' }) {
+  function layout({ title, description, path, image, imageAlt, schema = [], body, noindex = false, type = 'website', article = null, bodyClass = '', head = '' }) {
     const url = abs(path);
     const fullTitle = path === '/' ? title : `${title} | ${C.name}`;
     const verif = (C.verification.google ? `<meta name="google-site-verification" content="${C.verification.google}">` : '') + (C.verification.bing ? `<meta name="msvalidate.01" content="${C.verification.bing}">` : '');
@@ -100,6 +100,7 @@ ${verif}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css">
+${head}
 ${schema.filter(Boolean).map(ld).join('\n')}
 ${analytics}
 <script defer src="/assets/js/site.js"></script>
@@ -206,7 +207,7 @@ ${footer()}
     <p class="eyebrow reveal-now">Bahia · Brazil</p>
     <h1 class="hero-title" data-split>Bahia, the way it <em>feels.</em></h1>
     <p class="lede reveal-now">Turquoise natural pools, Afro-Brazilian rhythm, table-top mountains and car-free islands. The independent guide for Americans planning their first — or fifth — trip to Brazil’s most soulful state.</p>
-    <div class="hero-ctas reveal-now"><a class="btn btn-sun magnetic" href="/destinations/">Explore destinations</a><a class="btn btn-ghost magnetic" href="/blog/bahia-10-day-itinerary/">10-day itinerary</a></div>
+    <div class="hero-ctas reveal-now"><a class="btn btn-sun magnetic" href="/destinations/">Explore destinations</a><a class="btn btn-ghost magnetic" href="/blog/bahia-10-day-itinerary">10-day itinerary</a></div>
   </div>
   <a class="scroll-cue" href="#start" aria-label="Scroll down"><span></span></a>
 </section>
@@ -264,21 +265,44 @@ ${footer()}
   <div class="wrap map-grid">
     <div class="reveal"><p class="eyebrow">Interactive map</p><h2 id="map-h" class="display">From the Bay of All Saints to the whale coast.</h2>
     <p>Hover or tap a pin to preview each destination. Salvador is your gateway: islands are a boat ride south, the Chapada is six hours inland, and the Discovery Coast is a short flight away.</p>
-    <div class="map-preview" data-map-preview><img src="${PH.url(salvador.card, 600, 400)}" alt="" width="600" height="400" loading="lazy"><div><h3>Salvador</h3><p>${esc(salvador.tagline)}</p><a class="btn btn-sun map-cta" href="/destinations/salvador/" data-map-cta>Read the Salvador guide <span aria-hidden="true">→</span></a></div></div></div>
+    <div class="map-preview" data-map-preview><img src="${PH.url(salvador.card, 600, 400)}" alt="" width="600" height="400" loading="lazy"><div><h3>Salvador</h3><p>${esc(salvador.tagline)}</p><a class="btn btn-sun map-cta" href="/destinations/salvador" data-map-cta>Read the Salvador guide <span aria-hidden="true">→</span></a></div></div></div>
     <div class="map-wrap reveal">${ART.bahiaMap(mapPoints)}</div>
   </div>
 </section>
 
 <section class="underwater" aria-labelledby="uw-h">
   <div class="wrap rail-head reveal"><div><p class="eyebrow">Below the surface</p><h2 id="uw-h" class="display">Glass-clear water, turtles &amp; reef fish.</h2></div>
-  <a class="btn btn-sun magnetic" href="/blog/natural-pools-bahia/">Best natural pools</a></div>
+  <a class="btn btn-sun magnetic" href="/blog/natural-pools-bahia">Best natural pools</a></div>
   <div class="uw-grid wrap">${PHOTO_ASSIGN.underwater.map((k, i) => `<figure class="uw uw-${i} reveal-clip">${img(k, { sizes: i === 0 ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw' })}<figcaption>${PH.alt(k)}</figcaption></figure>`).join('')}</div>
 </section>
 
 <section class="our-lens" aria-labelledby="lens-h">
   <div class="wrap rail-head reveal"><div><p class="eyebrow">Through our lens</p><h2 id="lens-h" class="display">Bahia, exactly as we saw it.</h2></div>
-  <a class="btn btn-dark magnetic" href="/blog/beach-day-in-bahia-like-a-local/">Our beach-day tips</a></div>
+  <a class="btn btn-dark magnetic" href="/blog/beach-day-in-bahia-like-a-local">Our beach-day tips</a></div>
   <div class="lens-grid wrap">${PHOTO_ASSIGN.home.ourLens.map((k, i) => `<figure class="lens lens-${i} reveal-clip">${img(k, { sizes: '(min-width: 900px) 25vw, 50vw' })}<figcaption>${PH.alt(k)}</figcaption></figure>`).join('')}</div>
+</section>
+
+<section class="learn-home" aria-labelledby="learn-h">
+  <div class="wrap learn-home-grid">
+    <div class="reveal">
+      <p class="eyebrow">New · Learn Portuguese</p>
+      <h2 id="learn-h" class="display">Speak a little Portuguese before you land.</h2>
+      <p class="learn-home-lede">Our free learning app turns the phrases you’ll actually use in Bahia into flashcards, with audio in Portuguese and English, quick tests and bite-size grammar. A few minutes a day before your trip, and “bom dia” and “quanto custa?” will come naturally.</p>
+      <div class="learn-home-ctas"><a class="btn btn-sun magnetic" href="/learnportuguese">Start learning — it’s free</a><a class="btn btn-dark magnetic" href="/learnportuguese#/level2">Try a grammar lesson</a></div>
+    </div>
+    <div class="learn-demo reveal" aria-hidden="true">
+      <div class="learn-demo-card learn-demo-back"><span>English</span><b>How are you?</b><i>TOO-doo bayn</i></div>
+      <div class="learn-demo-card learn-demo-front"><span>Português</span><b>Tudo bem?</b><em>Tap to flip · listen</em><div class="learn-demo-grades"><small>Again</small><small>Hard</small><small>Good</small><small>Easy</small></div></div>
+    </div>
+  </div>
+  <div class="wrap learn-benefits">${[
+    ['Flip &amp; listen', `${LEARN.level1.reduce((n, t) => n + t.phrases.length, 0)} travel phrases on flashcards, each with audio in Portuguese and English and an easy pronunciation guide.`],
+    ['Learn by situation', `${LEARN.level1.length} topics you’ll really need: greetings, food and drinks, the beach, buses and boats, shopping, emergencies and Bahian slang.`],
+    ['Test yourself', 'Pick the right answer from three choices and see instantly if you’re right, with the correct phrase and its pronunciation every time.'],
+    ['Grammar made simple', `${LEARN.level2.length} short lessons, from ser vs. estar to the past tense, each with a clear explanation and 5 practice sessions of 15 questions.`],
+    ['Remember it longer', 'Smart review brings each phrase back just before you’d forget it, so a few minutes a day goes a long way.'],
+    ['Free and private', 'No sign-up and no ads. Your progress, streak and XP are saved on your own device.'],
+  ].map(([h, p], i) => `<article class="learn-benefit reveal" style="--i:${i}"><span class="learn-benefit-n">0${i + 1}</span><h3>${h}</h3><p>${p}</p></article>`).join('')}</div>
 </section>
 
 <section class="journal-home" aria-labelledby="j-h">
@@ -479,6 +503,23 @@ ${pageHero({ item: s, eyebrow: 'Where to stay · ' + d.name, title: s.title, led
       schema: [crumbsLd(crumbs), { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Collaborations with TravelBahia', url: abs(path), publisher: orgLd, mainEntity: { '@type': 'Organization', name: C.name, email: 'hello@travelbahia.com', url: abs('/') } }] }) };
   }
 
+  function learnPortuguese() {
+    const path = '/learnportuguese';
+    const phrases = LEARN.level1.reduce((n, t) => n + t.phrases.length, 0);
+    const desc = `Learn Brazilian Portuguese free: ${phrases} travel phrases on flashcards with audio, quick tests with instant right/wrong answers, and ${LEARN.level2.length} short grammar lessons with 5 practice sessions each.`;
+    const staticList = LEARN.level1.map((t) => `<h2>${t.title}</h2><ul>${t.phrases.map(([pt, en]) => `<li><strong lang="pt-BR">${esc(pt)}</strong> — ${esc(en)}</li>`).join('')}</ul>`).join('') + `<h2>Grammar lessons</h2><ul>${LEARN.level2.map((u) => `<li>${u.title}: ${u.blurb}</li>`).join('')}</ul>`;
+    const body = `<section class="learn-page" id="learn-top">
+  <div class="learn-wrap">
+    <div class="learn-title"><div><p class="eyebrow">Learn Portuguese</p><h1>Brazilian Portuguese, one card at a time</h1></div><p>Free, no sign-up: flip phrase cards with audio in Portuguese and English, test yourself by picking the right answer, and practice grammar. Your progress is saved on this device.</p></div>
+    <div id="learn-app" class="learn-app" aria-live="polite"><div class="lc-card"><p>Loading the lessons…</p></div></div>
+    <noscript><div class="lc-card learn-static"><p>Turn on JavaScript to use the flashcards and tests. Here are all the phrases:</p>${staticList}</div></noscript>
+  </div>
+</section>
+<script src="/assets/js/learn-data.js" defer></script><script src="/assets/audio/manifest.js" defer></script><script src="/assets/js/learn.js" defer></script>`;
+    return { path, html: layout({ title: 'Learn Brazilian Portuguese: Free Flashcards, Audio & Exercises', description: desc, path, image: ogImg('R3'), body, bodyClass: 'plain learn', head: '<link rel="stylesheet" href="/assets/css/learn.css">',
+      schema: [crumbsLd([['Home', '/'], ['Learn Portuguese', path]]), { '@context': 'https://schema.org', '@type': 'LearningResource', name: 'Learn Brazilian Portuguese', description: desc, url: abs(path), inLanguage: ['en', 'pt-BR'], learningResourceType: ["Flashcards", "Quiz", "Exercise"], educationalLevel: 'Beginner', isAccessibleForFree: true, teaches: 'Brazilian Portuguese for travelers', publisher: orgLd }] }) };
+  }
+
   function privacy() {
     const updated = 'November 25, 2026';
     const ga = C.analytics.ga4;
@@ -570,5 +611,5 @@ ${ga ? '<li>Google Analytics data: 14 months, then deleted automatically.</li>' 
     return { path: '/404.html', file: '404.html', html: layout({ title: 'Page not found', description: 'Page not found', path: '/404.html', image: ogImg(PHOTO_ASSIGN.home.hero), body, noindex: true }) };
   }
 
-  return { home, destinationsIndex, destinationPage, blogIndex, articlePage, staysIndex, stayPage, about, collaborations, privacy, notFound, strip, abs, fmtDate, esc };
+  return { learnPortuguese, home, destinationsIndex, destinationPage, blogIndex, articlePage, staysIndex, stayPage, about, collaborations, privacy, notFound, strip, abs, fmtDate, esc };
 })();

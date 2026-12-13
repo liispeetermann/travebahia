@@ -29,6 +29,8 @@ function build() {
   STAYS.forEach((s) => add(T.stayPage(s), { priority: '0.7', lastmod: s.updated }));
   add(T.about(), { priority: '0.5', lastmod: today });
   add(T.collaborations(), { priority: '0.6', lastmod: today });
+  add(T.learnPortuguese(), { priority: '0.8', lastmod: today });
+  files['assets/js/learn-data.js'] = 'window.LEARN = ' + JSON.stringify(LEARN) + ';\n';
   add(T.privacy(), { priority: '0.2', lastmod: today });
   add(T.notFound());
 
@@ -116,6 +118,16 @@ ${STAYS.map((s) => `- [${s.title}](${T.abs(`/stays/${s.slug}`)}): ${s.tldr}`).jo
     } else files[p] = addUSD(files[p]);
   });
 
+
+  /* ---- paths are written RELATIVE, so pages also work when opened straight from disk (double-click)
+         while keeping clean URLs on the web. On file:// site.js adds ".html" / "index.html" to links. ---- */
+  Object.keys(files).filter((p) => p.endsWith('.html') && p !== '404.html').forEach((p) => {
+    const up = '../'.repeat(p.split('/').length - 1);
+    const rel = (url) => { const r = up + url; return r === '' ? './' : r; };
+    files[p] = files[p]
+      .replace(/(href|src|data-img)="\/(?!\/)([^"]*)"/g, (m, attr, url) => `${attr}="${rel(url)}"`)
+      .replace(/srcset="([^"]*)"/g, (m, set) => `srcset="${set.replace(/(^|, )\/(?!\/)/g, `$1${up}`)}"`);
+  });
 
   files['manifest.webmanifest'] = JSON.stringify({ name: C.name, short_name: C.name, start_url: '/', display: 'standalone', background_color: '#fbf7ef', theme_color: '#0b2f4a', icons: [{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 2);
 

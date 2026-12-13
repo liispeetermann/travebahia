@@ -3,7 +3,7 @@
 // created (listed in .generated) are replaced; source files are never touched.
 const fs = require('fs'), path = require('path');
 const root = __dirname;
-const order = ['config', 'art', 'content-destinations', 'content-articles', 'content-stays', 'photos', 'templates', 'build'];
+const order = ['config', 'art', 'content-destinations', 'content-articles', 'content-stays', 'content-learn', 'content-learn-practice', 'photos', 'templates', 'build'];
 const code = order.map((f) => fs.readFileSync(path.join(root, 'src', f + '.js'), 'utf8')).join('\n');
 const files = new Function(code + '\nreturn build();')();
 const protectedNames = new Set(['', '.', '..', 'src', 'public', 'tools', 'originals', 'build.sh', 'build-node.js', 'README.md', '.git', '.github', '.claude', '.DS_Store', '.generated']);
