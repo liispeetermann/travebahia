@@ -34,29 +34,8 @@
   const allCards = () => topics.flatMap(cardsOf);
   const cardById = (id) => allCards().find((c) => c.id === id);
   const seen = (c) => !!S.srs[c.id];
-  const isDue = (c) => seen(c) && S.srs[c.id].due <= Date.now();
-  const learned = (c) => seen(c) && S.srs[c.id].int >= 1;
+  const learned = seen; /* a card counts as studied once it has been flipped */
   const topicProgress = (t) => { const cs = cardsOf(t); return Math.round(100 * cs.filter(learned).length / cs.length); };
-  const dueCount = () => allCards().filter(isDue).length;
-
-  /* Anki-style scheduling: Again / Hard / Good / Easy */
-  const grade = (c, g) => {
-    const r = S.srs[c.id] || { int: 0, ease: 2.5, reps: 0, due: 0 };
-    if (g === 0) { r.int = 0; r.ease = Math.max(1.3, r.ease - 0.2); r.reps = 0; r.due = Date.now() + 60e3; }
-    else {
-      if (g === 1) r.int = Math.max(1, Math.round(r.int * 1.2) || 1), r.ease = Math.max(1.3, r.ease - 0.15);
-      if (g === 2) r.int = r.reps === 0 ? 1 : r.reps === 1 ? 3 : Math.round(r.int * r.ease);
-      if (g === 3) r.int = r.reps === 0 ? 4 : Math.round(Math.max(r.int, 1) * r.ease * 1.3), r.ease += 0.15;
-      r.reps += 1; r.due = Date.now() + r.int * DAY;
-    }
-    S.srs[c.id] = r; addXP(g === 0 ? 1 : 2);
-  };
-  const nextLabel = (c, g) => {
-    const r = S.srs[c.id] || { int: 0, ease: 2.5, reps: 0 };
-    if (g === 0) return '1 min';
-    const d = g === 1 ? Math.max(1, Math.round(r.int * 1.2) || 1) : g === 2 ? (r.reps === 0 ? 1 : r.reps === 1 ? 3 : Math.round(r.int * r.ease)) : (r.reps === 0 ? 4 : Math.round(Math.max(r.int, 1) * r.ease * 1.3));
-    return d < 31 ? `${d} day${d > 1 ? 's' : ''}` : `${Math.round(d / 30)} mo`;
-  };
 
   /* ---------------- answer checking ---------------- */
   const clean = (s) => String(s).replace(/\([^)]*\)/g, ' ').toLowerCase().replace(/[’']/g, '').replace(/[.,!?¿¡;:"“”…]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -139,18 +118,16 @@
   const back = (href, label) => `<a class="lc-back" href="${href}">← ${label}</a>`;
   const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
   const dirToggle = (base, dir) => `<div class="lc-toggle" role="group" aria-label="Card direction"><a href="${base}?dir=en" class="${dir === 'en' ? 'is-on' : ''}">English → Portuguese</a><a href="${base}?dir=pt" class="${dir === 'pt' ? 'is-on' : ''}">Portuguese → English</a></div>`;
-  const statsRow = () => `<div class="lc-stats"><div class="lc-card lc-stat"><b>${S.xp}</b><span>XP earned</span></div><div class="lc-card lc-stat"><b>${streak()}</b><span>day streak</span></div><div class="lc-card lc-stat"><b>${allCards().filter(learned).length}</b><span>phrases learned</span></div><div class="lc-card lc-stat"><b>${dueCount()}</b><span>due for review</span></div></div>`;
+  const statsRow = () => `<div class="lc-stats"><div class="lc-card lc-stat"><b>${S.xp}</b><span>XP earned</span></div><div class="lc-card lc-stat"><b>${streak()}</b><span>day streak</span></div><div class="lc-card lc-stat"><b>${allCards().filter(learned).length}</b><span>phrases studied</span></div></div>`;
 
   /* ---------------- views ---------------- */
   const views = {
     home() {
-      const due = dueCount();
       return `${statsRow()}
       <div class="lc-grid lc-grid-2">
         <a class="lc-card lc-level" href="#/level1"><span class="lc-tag">Level 1</span><h3>Phrases by topic</h3><p>${topics.length} topics · ${allCards().length} phrases for greetings, food, the beach, getting around and more.</p>${bar(Math.round(100 * allCards().filter(learned).length / allCards().length))}<span class="lc-go">Start →</span></a>
         <a class="lc-card lc-level lc-level-2" href="#/level2"><span class="lc-tag">Level 2</span><h3>Grammar exercises</h3><p>${units.length} short lessons, each with 5 practice sessions of 15 questions: ser vs. estar, verbs, questions, the past and more.</p>${bar(Math.round(units.reduce((n, u) => n + unitProgress(u), 0) / units.length))}<span class="lc-go">Start →</span></a>
       </div>
-      ${due ? `<a class="lc-card lc-review" href="#/review"><div><h3>${due} card${due > 1 ? 's' : ''} ready to review</h3><p>Spaced repetition brings phrases back just before you forget them.</p></div><span class="lc-go">Review now →</span></a>` : ''}
       ${canSpeak ? '' : '<div class="lc-card lc-note">Your browser doesn’t support spoken audio. Try Chrome, Safari or Edge to hear the phrases.</div>'}`;
     },
 
@@ -163,7 +140,7 @@
       const t = topics.find((x) => x.id === id); if (!t) return views.level1();
       return `${back('#/level1', 'All topics')}<div class="lc-head"><span class="lc-tag">Level 1</span><h2>${esc(t.title)}</h2><p>${esc(t.blurb)}</p></div>
       <div class="lc-grid lc-grid-2">
-        <a class="lc-card lc-mode" href="#/cards/${t.id}?dir=en"><h3>Flashcards</h3><p>See the phrase, recall the meaning, flip to check and listen. Rate how well you knew it, and the card comes back at the right time.</p><span class="lc-go">Study →</span></a>
+        <a class="lc-card lc-mode" href="#/cards/${t.id}?dir=en"><h3>Flashcards</h3><p>See the phrase, recall the meaning, then tap the card to flip it and listen. Tap again to flip it back.</p><span class="lc-go">Study →</span></a>
         <a class="lc-card lc-mode lc-mode-test" href="#/test/${t.id}?dir=en"><h3>Test yourself</h3><p>Pick the right translation from three choices for every phrase and see instantly if it’s right.</p><span class="lc-go">Take the test →</span></a>
       </div>
       <h3 class="lc-sub">All phrases</h3>
@@ -173,13 +150,9 @@
       <a class="lc-card lc-review lc-to-grammar" href="#/level2"><div><h3>Ready for grammar?</h3><p>Level 2 turns these phrases into your own sentences, with short lessons and exercises.</p></div><span class="lc-go">Go to Level 2 →</span></a>`;
     },
 
-    cards(id, dir, isReview) {
-      const t = topics.find((x) => x.id === id);
-      let deck;
-      if (isReview) deck = shuffle(allCards().filter(isDue));
-      else { const cs = cardsOf(t); deck = [...cs.filter(isDue), ...cs.filter((c) => !seen(c)), ...shuffle(cs.filter((c) => seen(c) && !isDue(c)))]; }
-      if (!deck.length) return `${back('#/', 'Home')}<div class="lc-card lc-done"><h2>All caught up!</h2><p>No cards are due right now. Come back later, or study a topic.</p><a class="btn btn-sun" href="#/level1">Browse topics</a></div>`;
-      session = { kind: 'cards', deck, i: 0, dir, flipped: false, done: 0, again: 0, back: isReview ? '#/' : `#/topic/${id}` };
+    cards(id, dir) {
+      const t = topics.find((x) => x.id === id); if (!t) return views.level1();
+      session = { kind: 'cards', deck: cardsOf(t), i: 0, dir, flipped: false, done: 0, back: `#/topic/${id}` };
       return renderCard();
     },
 
@@ -221,7 +194,6 @@
     const frontLang = s.dir === 'pt' ? 'pt' : 'en';
     const front = frontLang === 'pt' ? c.pt : c.en, backText = frontLang === 'pt' ? c.en : c.pt;
     const backLang = frontLang === 'pt' ? 'en' : 'pt';
-    const topic = topics.find((t) => t.id === c.topic);
     return `${progressHead(`${s.i + 1} / ${s.deck.length}`)}
     ${s.back.startsWith('#/topic') ? dirToggle(`#/cards/${c.topic}`, s.dir) : ''}
     <div class="lc-cardnav">
@@ -234,25 +206,22 @@
         ${speakBtn(front, frontLang)}
         <span class="lc-hint">Tap the card or press space to flip</span>
       </div>
-      <div class="lc-card lc-face lc-backface" data-action="flip" tabindex="-1">
+      <div class="lc-card lc-face lc-backface" data-action="flip" tabindex="0" role="button" aria-label="Flip back">
         <span class="lc-lang">${backLang === 'pt' ? 'Português' : 'English'}</span>
         <p class="lc-big">${esc(backText)}</p>
         <p class="lc-pron">${esc(c.pron)}</p>
         <div class="lc-both">${speakBtn(c.pt, 'pt', 'Português', true)}${speakBtn(c.en, 'en', 'English', true)}</div>
-        <span class="lc-small">${esc(topic ? topic.title : '')}</span>
+        <span class="lc-hint">Tap the card to flip back</span>
       </div>
     </div>
     <button class="lc-arrow lc-arrow-next" data-nav="1" aria-label="${s.i + 1 < s.deck.length ? 'Next card' : 'Finish'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-    <div class="lc-grades ${s.flipped ? '' : 'is-hidden'}" aria-hidden="${!s.flipped}">
-      ${['Again', 'Hard', 'Good', 'Easy'].map((g, i) => `<button class="lc-card lc-grade lc-grade-${i}" data-grade="${i}"><b>${g}</b><span>${nextLabel(c, i)}</span></button>`).join('')}
-    </div>
-    <p class="lc-keys">Keys: space = flip · 1–4 = rate · ← → = previous / next card</p>`;
+    <p class="lc-keys">Keys: space = flip · ← → = previous / next card</p>`;
   }
 
   function finishCards() {
     const s = session;
-    return `<div class="lc-card lc-done"><span class="lc-tag">Session complete</span><h2>Nice work!</h2><p>You reviewed ${s.done} card${s.done === 1 ? '' : 's'}. Cards you found hard will come back sooner; easy ones later.</p>${statsRow()}<div class="lc-actions"><a class="btn btn-sun" href="${s.back}">Back</a>${s.back.startsWith('#/topic') ? `<a class="btn btn-ghost-dark" href="${s.back.replace('topic', 'test')}?dir=en">Test this topic →</a>` : ''}</div></div>`;
+    return `<div class="lc-card lc-done"><span class="lc-tag">Session complete</span><h2>Nice work!</h2><p>You went through all ${s.deck.length} cards in this topic. Test yourself to see how many you remember.</p>${statsRow()}<div class="lc-actions"><a class="btn btn-sun" href="${s.back}">Back</a>${s.back.startsWith('#/topic') ? `<a class="btn btn-ghost-dark" href="${s.back.replace('topic', 'test')}?dir=en">Test this topic →</a>` : ''}</div></div>`;
   }
 
   function renderTest() {
@@ -361,7 +330,6 @@
     if (session.kind === 'cards') {
       const nv = e.target.closest('[data-nav]'); if (nv) { move(+nv.dataset.nav); return; }
       if (e.target.closest('[data-action="flip"]')) { flip(); return; }
-      const g = e.target.closest('[data-grade]'); if (g) { rate(+g.dataset.grade); return; }
     }
     if (e.target.closest('[data-skip]')) { session.kind === 'test' ? gradeTest(true) : gradeExercise(null, true); return; }
     const o = e.target.closest('[data-option]'); if (o && !session.answered) { session.kind === 'test' ? gradeTest(+o.dataset.option) : gradeExercise(+o.dataset.option); return; }
@@ -369,13 +337,12 @@
   app.addEventListener('submit', (e) => { e.preventDefault(); if (!session) return; session.kind === 'test' ? gradeTest(null) : gradeExercise(null, false); });
   document.addEventListener('keydown', (e) => {
     if (!session || session.kind !== 'cards' || (e.target instanceof Element && e.target.closest('input, textarea, select'))) return;
-    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!session.flipped) flip(); }
-    if (session.flipped && /^[1-4]$/.test(e.key)) rate(+e.key - 1);
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
     if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
   });
 
-  /* arrows: browse back and forth without rating (rating still moves on, Anki-style) */
+  /* arrows: browse back and forth through the cards */
   function move(d) {
     const s = session; if (!s || s.kind !== 'cards') return;
     const to = s.i + d; if (to < 0) return;
@@ -384,19 +351,15 @@
     if (synth) synth.cancel();
     paint(renderCard());
   }
+  /* tap flips the card over and back again; the side that turns up is read aloud */
   function flip() {
-    if (!session || session.flipped) return;
-    session.flipped = true;
-    app.querySelector('.lc-flip').classList.add('is-flipped');
-    const gr = $('.lc-grades'); gr.classList.remove('is-hidden'); gr.setAttribute('aria-hidden', 'false');
-    const c = session.deck[session.i];
-    speak(session.dir === 'pt' ? c.en : c.pt, session.dir === 'pt' ? 'en' : 'pt');
-  }
-  function rate(g) {
-    const s = session, c = s.deck[s.i];
-    grade(c, g); s.done++;
-    if (g === 0) s.deck.push(c); // see it again this session
-    next();
+    const s = session; if (!s) return;
+    s.flipped = !s.flipped;
+    app.querySelector('.lc-flip').classList.toggle('is-flipped', s.flipped);
+    const c = s.deck[s.i];
+    const lang = s.flipped === (s.dir === 'pt') ? 'en' : 'pt';
+    speak(lang === 'pt' ? c.pt : c.en, lang);
+    if (s.flipped && !seen(c)) { S.srs[c.id] = { seen: Date.now() }; addXP(2); }
   }
 
   /* ---------------- router ---------------- */
@@ -418,13 +381,14 @@
       case 'level1': html = views.level1(); break;
       case 'topic': html = views.topic(id); break;
       case 'cards': html = views.cards(id, dir); break;
-      case 'review': html = views.cards(null, 'en', true); break;
       case 'test': html = views.test(id, dir); break;
       case 'level2': html = views.level2(); break;
       case 'unit': html = views.unit(id); break;
       case 'practice': html = views.practice(id, sub); break;
       default: html = views.home();
     }
+    /* the page intro shows only on the app's first view */
+    const intro = document.querySelector('.learn-title'); if (intro) intro.hidden = !!views[view] && view !== 'home';
     paint(html);
     const top = document.getElementById('learn-top'); if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView();
     const inp = $('#lc-answer'); if (inp && matchMedia('(pointer: fine)').matches) inp.focus();

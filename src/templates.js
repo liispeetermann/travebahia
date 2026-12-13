@@ -49,7 +49,7 @@ const T = (() => {
     return `<section class="newsletter reveal" aria-labelledby="nl-title">
   <div class="newsletter-inner">
     <p class="eyebrow">The Bahia Letter</p>
-    <h2 id="nl-title">New places, honest tips, once a month.</h2>
+    <h2 id="nl-title">New places, honest tips.</h2>
     <form class="nl-form" data-newsletter action="https://assets.mailerlite.com/jsonp/1984183/forms/205093065057109445/subscribe" method="post">
       <label class="sr" for="nl-email">Email address</label>
       <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
@@ -57,7 +57,7 @@ const T = (() => {
       <button class="btn btn-sun" type="submit">Subscribe</button>
     </form>
     <p class="nl-msg" role="status" aria-live="polite"></p>
-    <p class="nl-consent">One email a month. Unsubscribe anytime. See our <a href="/privacy">privacy policy</a>.</p>
+    <p class="nl-consent">Unsubscribe anytime. See our <a href="/privacy">privacy policy</a>.</p>
   </div>
 </section>
 <footer class="site-footer">
@@ -457,7 +457,7 @@ ${pageHero({ item: s, eyebrow: 'Where to stay · ' + d.name, title: s.title, led
   <p>What stayed with us most is Brazil’s unique, artistic beauty. If you’re used to very polished neighborhoods, the streets might surprise you at first — houses and façades look a bit worn. But they are warm, colorful and full of soul, with plenty of local places for every taste. In Bahia there are drummers on the streets every day, and the performances are amazing.</p></section>
   ${gallery(PHOTO_ASSIGN.about.gallery, 'A few moments from our travels', 'gallery-even')}
   <section class="reveal"><h2>What we loved most</h2><ul><li><strong>The water.</strong> Clear, warm and endlessly blue — natural pools at low tide, reefs alive with fish, and beaches where the sea turns from emerald to turquoise.</li><li><strong>The jungle.</strong> Atlantic rainforest spilling down to the coast, driftwood beaches, red tropical leaves and hibiscus in every garden.</li><li><strong>The light.</strong> Golden evenings over the bay, a caipirinha in hand, with the jungle below and the ocean beyond.</li><li><strong>The flavors.</strong> Shrimp served in a pineapple, ripe mango, the freshest seafood — and cooking with it ourselves.</li><li><strong>The soul.</strong> Drummers in the streets, colorful colonial façades and a warmth that is hard to put into words.</li></ul><p>Our practical tips (tides, beach days, getting around) live in the <a href="/blog/">Journal</a>.</p></section>
-  <section class="reveal"><h2>Contact</h2><p>Hotels, pousadas, tour operators and brands: see how we can <a href="/collaborations">work together</a>, along with our <a href="/collaborations#editorial-policy">editorial policy</a> and <a href="/collaborations#affiliate-disclosure">affiliate disclosure</a>. For anything else, write to <a href="mailto:hello@travelbahia.com">hello@travelbahia.com</a>.</p></section>
+  <section class="reveal"><h2>Contact</h2><p>Hotels, pousadas, tour operators and brands: see how we can <a href="/collaborations">work together</a>, along with our <a href="/collaborations#editorial-policy">editorial policy</a> and <a href="/collaborations#affiliate-disclosure">affiliate disclosure</a>. For anything else, write to <a href="mailto:lpeetermann@gmail.com">lpeetermann@gmail.com</a>.</p></section>
 </div>`;
     return { path: '/about', html: layout({ title: 'About TravelBahia', description: 'About TravelBahia: who we are, why we love Bahia, and the moments from our travels that shaped this guide.', path: '/about', image: ogImg(PHOTO_ASSIGN.about.hero), body,
       schema: [crumbsLd([['Home', '/'], ['About', '/about']]), { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About TravelBahia', url: abs('/about'), publisher: orgLd }] }) };
@@ -478,7 +478,7 @@ ${pageHero({ item: s, eyebrow: 'Where to stay · ' + d.name, title: s.title, led
       ['We experience it', 'We visit, stay or join the experience ourselves. First-hand is the only way we write.'],
       ['Your story goes live', 'A polished feature with our photography, published on TravelBahia and kept up to date.'],
     ];
-    const mail = 'mailto:hello@travelbahia.com?subject=' + encodeURIComponent('Collaboration with TravelBahia');
+    const mail = 'mailto:lpeetermann@gmail.com?subject=' + encodeURIComponent('Collaboration with TravelBahia');
     const body = `${pageHero({ item: { photo: PHOTO_ASSIGN.pages.collaborations }, eyebrow: 'Collaborations', title: 'Let’s tell your Bahia story together', lede: 'For hotels, pousadas, tour operators and travel brands who want to reach travelers planning their trip to Bahia.', crumbs })}
 <div id="content" class="wrap narrow prose">
   <section class="reveal"><h2>Who we are</h2><p>We’re Liis and Gleb, the travelers behind TravelBahia. We write in-depth, first-hand guides to Bahia for English-speaking travelers, especially from the United States, covering where to go, where to stay, what to eat and how to travel well. Our guides are built to be found: structured for Google and for AI assistants like ChatGPT and Perplexity, where more and more trips now begin.</p></section>
@@ -496,11 +496,11 @@ ${pageHero({ item: s, eyebrow: 'Where to stay · ' + d.name, title: s.title, led
     <p class="eyebrow">Get in touch</p>
     <h2>Tell us about your place</h2>
     <p>Email us with your property or experience, location, website or Instagram, and what you have in mind. We reply to every message.</p>
-    <a class="btn btn-sun magnetic" href="${mail}">hello@travelbahia.com</a>
+    <a class="btn btn-sun magnetic" href="${mail}">lpeetermann@gmail.com</a>
   </aside>
 </div>`;
     return { path, html: layout({ title: 'Collaborations: Work With TravelBahia', description: 'Partner with TravelBahia: first-hand features for hotels, pousadas, tour operators and travel brands in Bahia, Brazil, with our own photography, reaching travelers as they plan. Includes our editorial policy and affiliate disclosure.', path, image: ogImg(PHOTO_ASSIGN.pages.collaborations), imageAlt: PH.alt(PHOTO_ASSIGN.pages.collaborations), body,
-      schema: [crumbsLd(crumbs), { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Collaborations with TravelBahia', url: abs(path), publisher: orgLd, mainEntity: { '@type': 'Organization', name: C.name, email: 'hello@travelbahia.com', url: abs('/') } }] }) };
+      schema: [crumbsLd(crumbs), { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Collaborations with TravelBahia', url: abs(path), publisher: orgLd, mainEntity: { '@type': 'Organization', name: C.name, email: 'lpeetermann@gmail.com', url: abs('/') } }] }) };
   }
 
   function learnPortuguese() {
@@ -529,7 +529,7 @@ ${pageHero({ item: s, eyebrow: 'Where to stay · ' + d.name, title: s.title, led
 <p>This policy explains what personal information ${C.name} (“we”, “us”) collects when you visit <a href="/">travelbahia.com</a>, subscribe to our newsletter or contact us, how we use it, who we share it with, and the choices and rights you have. We try to collect as little as possible.</p>
 
 <h2>Who we are</h2>
-<p>${C.name} is an independent travel guide to Bahia, Brazil, run by Liis and Gleb. We are the controller of the personal information described here. Contact us about anything in this policy at <a href="mailto:hello@travelbahia.com">hello@travelbahia.com</a>.</p>
+<p>${C.name} is an independent travel guide to Bahia, Brazil, run by Liis and Gleb. We are the controller of the personal information described here. Contact us about anything in this policy at <a href="mailto:lpeetermann@gmail.com">lpeetermann@gmail.com</a>.</p>
 
 <h2>Information we collect</h2>
 <h3>When you browse the site</h3>
@@ -585,7 +585,7 @@ ${ga ? '<li>Google Analytics data: 14 months, then deleted automatically.</li>' 
 </ul>
 
 <h2>Your rights and choices</h2>
-<p>Depending on where you live, you may have the right to access the personal information we hold about you, correct it, delete it, receive a copy in a portable format, object to or restrict how we use it, and withdraw consent at any time. This includes rights under the EU and UK GDPR and U.S. state privacy laws such as California’s (CCPA/CPRA). To use any of these rights, email <a href="mailto:hello@travelbahia.com">hello@travelbahia.com</a>. We will respond within 30 days (45 days where U.S. state law allows) and won’t treat you differently for using your rights. We may need to confirm your identity first. You can also complain to your local data protection authority.</p>
+<p>Depending on where you live, you may have the right to access the personal information we hold about you, correct it, delete it, receive a copy in a portable format, object to or restrict how we use it, and withdraw consent at any time. This includes rights under the EU and UK GDPR and U.S. state privacy laws such as California’s (CCPA/CPRA). To use any of these rights, email <a href="mailto:lpeetermann@gmail.com">lpeetermann@gmail.com</a>. We will respond within 30 days (45 days where U.S. state law allows) and won’t treat you differently for using your rights. We may need to confirm your identity first. You can also complain to your local data protection authority.</p>
 <p><strong>Unsubscribing:</strong> every newsletter includes a one-click unsubscribe link. <strong>Global Privacy Control:</strong> we treat a GPC signal as a request to opt out of any “sale” or “sharing”; as described above, we don’t do either.</p>
 
 <h2>Children</h2>
@@ -601,7 +601,7 @@ ${ga ? '<li>Google Analytics data: 14 months, then deleted automatically.</li>' 
 <p>We will update this page when our practices change and revise the date at the top. If changes are significant, we will say so on the site or in the newsletter.</p>
 
 <h2>Contact</h2>
-<p>Questions or requests: <a href="mailto:hello@travelbahia.com">hello@travelbahia.com</a>.</p>
+<p>Questions or requests: <a href="mailto:lpeetermann@gmail.com">lpeetermann@gmail.com</a>.</p>
 </div>`;
     return { path: '/privacy', html: layout({ title: 'Privacy Policy', description: 'How TravelBahia collects, uses and protects personal information: analytics, cookies, the newsletter, affiliate links and your privacy rights.', path: '/privacy', image: ogImg(PHOTO_ASSIGN.home.hero), body, bodyClass: 'plain' }) };
   }

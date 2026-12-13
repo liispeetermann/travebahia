@@ -207,6 +207,7 @@ const PHOTOS = {
   // 4th value = focal point (object-position), so crops centre on faces / the subject
   LG_reddress: ['/photos/liis-red-dress-promenade.jpg', 'Liis', 'Liis on the seafront promenade at night, with a hand-carved souvenir', '55% 38%'],
   LG_cove: ['/photos/jungle-cove-view.jpg', 'Liis', 'A turquoise cove glimpsed through the jungle', '60% 55%'],
+  LG_covehero: ['/photos/about-hero-cove.jpg', 'Liis', 'Turquoise water and boats seen through the jungle above a cove in Morro de São Paulo', '60% 45%'],
   LG_floating: ['/photos/gleb-floating-shallows.jpg', 'Liis', 'Gleb floating in the warm shallows, with the floating bars behind', '55% 52%'],
   LG_swimming: ['/photos/gleb-swimming-jungle.jpg', 'Liis', 'Gleb swimming below a jungle-covered shore', '45% 60%'],
   LG_busselfie: ['/photos/liis-gleb-bus-station.jpg', 'Liis', 'Liis and Gleb at the bus station, ready for the next leg', '45% 58%'],
@@ -435,7 +436,7 @@ const PHOTO_ASSIGN = {
     'where-to-stay-morro-de-sao-paulo': { photo: 'M1', hotelPhotos: [], gallery: ['LG_leaves', 'LG_fruittree'] },
     'best-boutique-hotels-salvador': { photo: 'SB1', hotelPhotos: [], gallery: ['LG_glebcafe', 'LG_nightbeach', 'LG_yellowwall', 'LG_shopstreet'] },
   },
-  about: { hero: 'BB9', couple: 'LG_jungle2', portrait: 'LG_selfie', gallery: ['LG_selfie', 'LG_cacao2', 'LG_cacao1', 'LG_nightselfie', 'LG_liistree', 'LG_bougainvillea', 'LG_handtree', 'LG_forest', 'LG_reddress', 'LG_cove', 'LG_floating', 'LG_swimming', 'LG_busselfie', 'LG_nightout'] },
+  about: { hero: 'LG_covehero', couple: 'LG_jungle2', portrait: 'LG_selfie', gallery: ['LG_selfie', 'LG_cacao2', 'LG_cacao1', 'LG_nightselfie', 'LG_liistree', 'LG_bougainvillea', 'LG_handtree', 'LG_forest', 'LG_reddress', 'LG_cove', 'LG_floating', 'LG_swimming', 'LG_busselfie', 'LG_nightout'] },
 };
 
 /* ---------- photos placed right after a specific section (by its heading) ---------- */
