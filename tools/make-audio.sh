@@ -6,7 +6,7 @@
 # Needs an AWS access key with permission for "polly:SynthesizeSpeech". Either:
 #   - put it in ~/.aws/credentials under [default] (aws_access_key_id / aws_secret_access_key), or
 #   - export AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY before running.
-# Voices: Brazilian Portuguese — Camila, Vitoria, Thiago. US English — Danielle, Ruth, Joanna, Matthew, Stephen.
+# Voices (female by default): Brazilian Portuguese — Camila, Vitoria (female), Thiago (male). US English — Danielle, Ruth, Joanna (female), Matthew, Stephen (male).
 # Generative voices (most natural on long sentences) are tried first, then neural.
 # Set ENGINES="neural" to use neural only.
 set -e

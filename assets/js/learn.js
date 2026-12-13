@@ -80,7 +80,9 @@
   /* choose the most natural voice the browser offers: neural "Natural"/"Online" voices (Edge), Google voices
      (Chrome), then Premium/Enhanced system voices, then anything for the language except novelty voices */
   const NOVELTY = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley)\b/i;
-  const LIKED = { pt: /francisca|thalita|antonio|luciana|camila|vit[oó]ria|google/i, en: /aria|jenny|ava|emma|guy|andrew|samantha|google/i };
+  const LIKED = { pt: /francisca|thalita|luciana|camila|vit[oó]ria|fernanda|google/i, en: /aria|jenny|ava|emma|samantha|ruth|joanna|danielle|google/i };
+  /* female voices are preferred (site choice); voices named as male are skipped when a good female one exists */
+  const MALE = { pt: /antonio|thiago|felipe|donato|julio|júlio|fabio|fábio|nicolau|valerio|humberto|leandro|daniel|\bmale\b|masculin/i, en: /andrew|guy|christopher|eric|roger|steffan|brian|davis|tony|jason|matthew|stephen|aaron|\balex\b|\btom\b|daniel|arthur|oliver|\bmale\b/i };
   const voiceScore = (v, lang) => {
     const tag = (v.lang || '').replace('_', '-').toLowerCase(), name = v.name || '';
     if (!tag.startsWith(lang) || NOVELTY.test(name)) return -1;
@@ -91,6 +93,7 @@
     if (/google/i.test(name)) s += 80;
     if (/premium/i.test(name)) s += 70; else if (/enhanced|aprimorad/i.test(name)) s += 60;
     if (LIKED[lang].test(name)) s += 10;
+    if (MALE[lang].test(name) && !/female/i.test(name)) s -= 90;
     if (v.localService === false) s += 5;
     return s;
   };
