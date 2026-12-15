@@ -1,1 +1,0 @@
-function run() { return checkPhotos(); }

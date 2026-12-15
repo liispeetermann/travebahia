@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Cookie consent defaults: must stay above Google Tag Manager. Banner logic: assets/js/cookie-consent.js -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',wait_for_update:500});
+try{var c=JSON.parse(localStorage.getItem('lp_consent')||'null');if(c&&c.v===1&&Date.now()-c.ts<365*864e5){var g=function(o){return o?'granted':'denied'};gtag('consent','update',{functionality_storage:g(c.functional),personalization_storage:g(c.functional),analytics_storage:g(c.analytics),ad_storage:g(c.marketing),ad_user_data:g(c.marketing),ad_personalization:g(c.marketing)});}}catch(e){}
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NH49NHGP');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TEMPLATE: course preview page. Replace every [bracketed placeholder] before publishing, then remove the noindex line below. -->
+<meta name="robots" content="noindex">
+<title>[Course name] | Online Course for Anxiety Relief — Liis Peetermann</title>
+<meta name="description" content="[One-sentence course summary, about 150 characters, for Google and link previews.]">
+<link rel="canonical" href="https://www.liispeetermann.com/course-anxiety/">
+<meta property="og:title" content="[Course name] | Online Course for Anxiety Relief — Liis Peetermann">
+<meta property="og:description" content="[One-sentence course summary, about 150 characters, for Google and link previews.]">
+<meta property="og:image" content="https://www.liispeetermann.com/assets/images/course-hero.jpg">
+<link rel="icon" href="../assets/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Castoro:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=5">
+<script src="../assets/js/main.js?v=5" defer></script>
+<script src="../assets/js/cookie-consent.js?v=1" defer></script>
+<script src="../assets/js/animations.js?v=2" defer></script>
+<style>
+/* Page-only styles for the course preview (kept here so the shared stylesheet stays untouched) */
+.lp .module{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:28px 0;border-top:1px solid #1c1c1c}
+.lp .module:last-child{border-bottom:1px solid #1c1c1c}
+.lp .module .num{font-family:var(--serif);font-size:27px;line-height:1}
+.lp .module .meta{font-size:14px;color:#555;white-space:nowrap}
+.lp .video-slot{position:relative;width:100%;aspect-ratio:16 / 9;border-radius:10px;overflow:hidden;background:#2a2018}
+.lp .video-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
+.lp .video-slot .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;border:1.5px solid #f5f0e8;display:flex;align-items:center;justify-content:center;color:#f5f0e8;font-size:26px;padding-left:6px}
+.lp .check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.lp .check li{position:relative;padding-left:30px;font-size:16px;line-height:1.6}
+.lp .check li::before{content:"";position:absolute;left:0;top:11px;width:16px;height:1px;background:#1c1c1c}
+/* Hero: text sits on the left over the wall and candles, so Liis stays visible on the right */
+.lp .course-hero .hero-copy{align-items:flex-start;text-align:left;padding:24px 48px 88px;max-width:calc(400px + 96px)}
+.lp .course-hero .hero-shade{background:linear-gradient(90deg,rgba(20,14,10,0.62) 0%,rgba(20,14,10,0.42) 30%,rgba(20,14,10,0.08) 55%,rgba(20,14,10,0) 100%),linear-gradient(180deg,rgba(0,0,0,0.25) 0%,rgba(0,0,0,0) 30%)}
+/* Tablet and phone: text on the dark background first, then the full photo below it, so the text never covers Liis */
+@media (max-width: 1100px){
+.lp .course-hero{min-height:0 !important}
+.lp .course-hero > img{position:static !important;order:3;height:auto !important;aspect-ratio:16 / 9;object-position:50% 75% !important;transform:none !important}
+.lp .course-hero .hero-shade{display:none}
+.lp .course-hero .hero-copy{align-items:center;text-align:center;max-width:none;padding:40px 24px 48px}
+.lp .course-hero .hero-copy > *{max-width:620px}
+}
+@media (max-width: 820px){
+.lp .course-hero > img{aspect-ratio:4 / 3;object-position:56% 80% !important}
+.lp .course-hero .hero-copy{padding:24px 23px 40px}
+.lp .module{grid-template-columns:48px minmax(0,1fr);gap:8px 16px}
+.lp .module .meta{grid-column:2}
+.lp .video-slot .play{width:64px;height:64px;font-size:20px}
+.lp .enrol-box{padding:32px 28px !important}
+}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NH49NHGP"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="lp">
+<!-- GIFT BAR -->
+<div class="gift-bar" style="background: #4e1414; color: #f5f0e8; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding: 11px 20px; text-align: center; font-size: 14px; line-height: 1.45">
+<span>The holiday gift that stays: give a loved one a personal wellness session.</span>
+<a href="../giftsession/" style="font-weight: 500; text-decoration: underline; text-underline-offset: 4px">Gift a session →</a>
+</div>
+<!-- HERO -->
+<header id="top" class="sub-hero course-hero" style="position: relative; min-height: 640px; display: flex; flex-direction: column; background: #2a2018">
+<img src="../assets/images/course-hero.jpg" alt="Liis lying on a woven mat, hugging her knees to her chest, in a softly lit room with candles and a plant" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%">
+<div class="hero-shade" aria-hidden="true" style="position: absolute; inset: 0"></div>
+<nav class="nav" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 48px">
+<div class="hide-sm" style="display: flex; gap: 28px; align-items: center; flex: 1 1 0">
+<a href="../">Home</a>
+<a href="../#session">Session ↓</a>
+<a href="../about/">About</a>
+<a href="../blog/">Blog</a>
+</div>
+<a class="logo" href="../" aria-label="Liis Peetermann — home" style="display: block; flex: 0 0 auto; line-height: 0"><img src="../assets/images/logo-white.webp" alt="Liis Peetermann" style="display: block; width: 237px; height: auto"></a>
+<div class="nav-book" style="display: flex; justify-content: flex-end; flex: 1 1 0">
+<a class="btn btn-light" href="https://calendly.com/lpeetermann/session" target="_blank" rel="noopener">Book a session</a>
+</div>
+<button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+<a href="../">Home</a>
+<a href="../#session">Session</a>
+<a href="../about/">About</a>
+<a href="../blog/">Blog</a>
+<a href="../giftsession/">Gift a session</a>
+<a href="../faq/">FAQ</a>
+<a href="../contact/">Contact</a>
+<a class="btn" href="https://calendly.com/lpeetermann/session" target="_blank" rel="noopener">Book a session</a>
+</div>
+<div class="hero-copy" style="position: relative; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 22px">
+<p class="label" style="color: #f5f0e8; font-size: 14px">Online video course</p>
+<h1 class="serif page-h1" style="margin: 0; font-size: 52px; line-height: 1.1; color: #f5f0e8; text-shadow: 0 1px 18px rgba(0,0,0,0.25)">[Course name: e.g. Calm from the Inside]</h1>
+<p class="hero-sub" style="margin: 0; font-size: 20px; line-height: 1.5; color: #f5f0e8">[One-line promise: e.g. A self-paced course to understand and gently ease anxiety through the body]</p>
+<div><a class="btn btn-light" href="#enrol">Enrol now ↓</a></div>
+</div>
+</header>
+
+<!-- INTRO -->
+<section class="sec" style="background: #fbf7f2; padding: 96px 24px 84px">
+<div style="max-width: 1160px; margin: 0 auto">
+<div class="split" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 88px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<h2 class="serif big" style="margin: 0 0 18px; font-size: 36px; line-height: 1.25">[Opening statement: name the experience the viewer recognises, e.g. the racing mind, tight chest and restless nights that don’t switch off.]</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">[Paragraph 1: what this course is and the approach behind it, e.g. Tibetan medicine, nervous system regulation and practical daily habits.]</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">[Paragraph 2: how the course works in practice: short video lessons, guided practices and worksheets you can follow at your own pace.]</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">[Paragraph 3: the outcome, in your voice. What feels different by the end.]</p>
+</div>
+<div style="background: #f5f0e8; border-radius: 10px; padding: 36px 40px; display: flex; flex-direction: column">
+<div style="display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid #1c1c1c; font-size: 15px"><span>Format</span><strong style="font-weight: 600">[Online video course]</strong></div>
+<div style="display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid #1c1c1c; font-size: 15px"><span>Lessons</span><strong style="font-weight: 600">[6 modules, 24 videos]</strong></div>
+<div style="display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid #1c1c1c; font-size: 15px"><span>Length</span><strong style="font-weight: 600">[About 4 hours in total]</strong></div>
+<div style="display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid #1c1c1c; font-size: 15px"><span>Pace</span><strong style="font-weight: 600">[Self-paced]</strong></div>
+<div style="display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid #1c1c1c; font-size: 15px"><span>Access</span><strong style="font-weight: 600">[Lifetime access]</strong></div>
+<div style="display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 20px 0; font-size: 15px"><span>Investment</span><strong style="font-weight: 600">[€000]</strong></div>
+<div style="padding-top: 12px"><a class="btn" href="#enrol">Enrol now ↓</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PREVIEW VIDEO -->
+<section class="sec" style="background: #ffffff; padding: 96px 24px">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; align-items: center; justify-content: center; gap: 24px">
+<div style="height: 1px; width: 160px; background: #1c1c1c"></div>
+<h4 class="label">Watch the preview</h4>
+<div style="height: 1px; width: 160px; background: #1c1c1c"></div>
+</div>
+<!-- VIDEO SLOT: replace this whole <div class="video-slot"> with your video embed (e.g. Vimeo or YouTube iframe), keeping width 100% and aspect-ratio 16 / 9. -->
+<div class="video-slot" role="img" aria-label="[Course preview video placeholder]">
+<img src="../assets/images/band-tea.jpg" alt="">
+<div class="play" aria-hidden="true">▶</div>
+</div>
+<p style="margin: 0 auto; max-width: 760px; text-align: center; font-size: 18px; line-height: 1.6">[Caption: what the preview covers and how long it is, e.g. A 3-minute introduction to the course and a short breathing practice you can try today.]</p>
+</div>
+</section>
+
+<!-- IMAGE BAND -->
+<img class="band" src="../assets/images/course-breathing.jpg" alt="Liis lying on a mat with her eyes closed and both hands resting on her belly" style="display: block; width: 100%; height: 520px; object-fit: cover; object-position: 50% 78%">
+
+<!-- WHAT YOU'LL LEARN -->
+<section class="sec" style="background: #f5f0e8; padding: 96px 24px">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; color: #000">
+<h4 class="label" style="font-size: 14px">What you’ll learn</h4>
+<h2 class="serif big" style="margin: 0 0 24px; font-size: 36px; line-height: 1.25; color: #000">[Summary sentence: e.g. Anxiety is not only in the mind. You’ll learn to read what your body is telling you and respond with practical tools.]</h2>
+<div class="cols3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 64px; row-gap: 56px">
+<div style="display: flex; flex-direction: column; gap: 14px"><div style="width: 40px; height: 1px; background: #000; margin-bottom: 14px"></div><h3 class="serif" style="margin: 0; font-size: 27px">[Learning outcome 1]</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">[e.g. Understand how stress and anxiety show up in the body, and the patterns that keep them going.]</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><div style="width: 40px; height: 1px; background: #000; margin-bottom: 14px"></div><h3 class="serif" style="margin: 0; font-size: 27px">[Learning outcome 2]</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">[e.g. Simple breathing and grounding practices to settle your nervous system in the moment.]</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><div style="width: 40px; height: 1px; background: #000; margin-bottom: 14px"></div><h3 class="serif" style="margin: 0; font-size: 27px">[Learning outcome 3]</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">[e.g. How food, warmth and daily rhythm support a calmer baseline, through the lens of Tibetan medicine.]</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><div style="width: 40px; height: 1px; background: #000; margin-bottom: 14px"></div><h3 class="serif" style="margin: 0; font-size: 27px">[Learning outcome 4]</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">[e.g. Building an evening routine that makes rest and sleep come more easily.]</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><div style="width: 40px; height: 1px; background: #000; margin-bottom: 14px"></div><h3 class="serif" style="margin: 0; font-size: 27px">[Learning outcome 5]</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">[e.g. Recognising your early warning signs and responding before anxiety builds.]</p></div>
+<div style="background: #ffffff; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 18px"><h3 class="serif" style="margin: 0; font-size: 27px">This course is for you if</h3>
+<ul class="check">
+<li>[You feel tense or on edge most days]</li>
+<li>[Your sleep, digestion or energy are affected by stress]</li>
+<li>[You want practical tools you can use at home]</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<!-- MODULES -->
+<section class="sec" style="background: #ffffff; padding: 96px 24px">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; align-items: center; justify-content: center; gap: 24px">
+<div style="height: 1px; width: 160px; background: #1c1c1c"></div>
+<h4 class="label">Course modules</h4>
+<div style="height: 1px; width: 160px; background: #1c1c1c"></div>
+</div>
+<div>
+<div class="module"><span class="num">01</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="serif" style="margin: 0; font-size: 27px; line-height: 1.25">[Module title: e.g. Understanding anxiety in the body]</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">[Two-line description of what this module covers.]</p></div><span class="meta">[4 lessons · 35 min]</span></div>
+<div class="module"><span class="num">02</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="serif" style="margin: 0; font-size: 27px; line-height: 1.25">[Module title: e.g. Breath and the nervous system]</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">[Two-line description of what this module covers.]</p></div><span class="meta">[4 lessons · 40 min]</span></div>
+<div class="module"><span class="num">03</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="serif" style="margin: 0; font-size: 27px; line-height: 1.25">[Module title: e.g. Food, warmth and digestion]</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">[Two-line description of what this module covers.]</p></div><span class="meta">[4 lessons · 45 min]</span></div>
+<div class="module"><span class="num">04</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="serif" style="margin: 0; font-size: 27px; line-height: 1.25">[Module title: e.g. Sleep and evening rhythm]</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">[Two-line description of what this module covers.]</p></div><span class="meta">[4 lessons · 35 min]</span></div>
+<div class="module"><span class="num">05</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="serif" style="margin: 0; font-size: 27px; line-height: 1.25">[Module title: e.g. Emotions and the mind]</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">[Two-line description of what this module covers.]</p></div><span class="meta">[4 lessons · 40 min]</span></div>
+<div class="module"><span class="num">06</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="serif" style="margin: 0; font-size: 27px; line-height: 1.25">[Module title: e.g. Your personal calm practice]</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">[Two-line description of what this module covers.]</p></div><span class="meta">[4 lessons · 30 min]</span></div>
+</div>
+<p style="margin: 0 auto; max-width: 760px; text-align: center; font-size: 18px; line-height: 1.6">[Bonus materials line: e.g. Includes downloadable worksheets, guided audio practices and a printable daily routine.]</p>
+</div>
+</section>
+
+<!-- INSTRUCTOR -->
+<section class="sec" style="background: #fbf7f2; padding: 96px 24px">
+<div style="max-width: 1160px; margin: 0 auto">
+<div class="split" style="display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 88px; align-items: center">
+<img class="portrait" src="../assets/images/course-guide-chair.jpg" alt="Liis Peetermann smiling, seated sideways on a dark velvet chair with one knee raised" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 10px">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 20px; margin-bottom: 10px"><h4 class="label" style="font-size: 14px">Your guide</h4><div style="height: 1px; flex: 1 1 auto; background: #1c1c1c"></div></div>
+<h2 class="serif big" style="margin: 0 0 8px; font-size: 40px; line-height: 1.2">Liis Peetermann</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">[Short bio, 2–3 sentences: your background in Tibetan medicine, nervous system regulation and why you created this course.]</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">[Personal line: what you hope people take away from the course.]</p>
+<div style="padding-top: 8px"><a class="btn btn-outline" href="../about/">More about Liis</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ENROL -->
+<section id="enrol" class="sec" style="background: #4e1414; color: #f5f0e8; padding: 96px 24px">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; align-items: center; justify-content: center; gap: 24px">
+<div style="height: 1px; width: 160px; background: #f5f0e8"></div>
+<h4 class="label" style="color: #f5f0e8">Enrol</h4>
+<div style="height: 1px; width: 160px; background: #f5f0e8"></div>
+</div>
+<div class="split" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<h2 class="serif big" style="margin: 0 0 8px; font-size: 40px; line-height: 1.2; color: #f5f0e8">[Closing headline: e.g. Begin finding your calm today]</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">[One or two sentences that bring the course together and invite the reader to start.]</p>
+</div>
+<div class="enrol-box" style="background: #f5f0e8; color: #1c1c1c; border-radius: 10px; padding: 40px; display: flex; flex-direction: column; gap: 18px">
+<h3 class="serif" style="margin: 0; font-size: 27px">[Course name]</h3>
+<p class="serif" style="margin: 0; font-size: 44px; line-height: 1">[€000]</p>
+<p style="margin: 0; font-size: 15px">[One-time payment · lifetime access]</p>
+<ul class="check" style="padding: 6px 0 4px">
+<li>[6 modules · 24 video lessons]</li>
+<li>[Guided audio practices]</li>
+<li>[Downloadable worksheets]</li>
+<li>[Watch on any device, at your own pace]</li>
+</ul>
+<!-- ENROL BUTTON: replace href="#" with your checkout link (e.g. Stripe payment link or course platform) -->
+<div style="padding-top: 8px"><a class="btn" href="#" target="_blank" rel="noopener">Enrol now</a></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6">[Refund or guarantee line, e.g. 14-day refund if the course isn’t right for you.]</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" style="flex: 1 0 auto; background: #fbf7f2; padding: 96px 24px">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+<h4 class="label" style="font-size: 14px; margin-bottom: 12px">Course questions</h4>
+<h2 class="serif" style="margin: 0 0 12px; font-size: 39px; line-height: 1.25">If you can’t find your answer below, please feel free to <a class="inline-link" href="../contact/">get in touch</a>.</h2>
+<div class="faq" style="margin-top: 20px">
+<details open><summary>[How long do I have access to the course?]</summary><div class="ans"><p>[Answer placeholder.]</p></div></details>
+<details><summary>[How much time do I need each week?]</summary><div class="ans"><p>[Answer placeholder.]</p></div></details>
+<details><summary>[Do I need any previous experience?]</summary><div class="ans"><p>[Answer placeholder.]</p></div></details>
+<details><summary>[Can I watch on my phone or tablet?]</summary><div class="ans"><p>[Answer placeholder.]</p></div></details>
+<details><summary>[What if the course isn’t right for me?]</summary><div class="ans"><p>[Answer placeholder: refund policy.]</p></div></details>
+<details><summary>[Is this course a replacement for therapy or medical care?]</summary><div class="ans"><p>[Answer placeholder. Suggested: No. The course offers educational, wellness-oriented guidance. If you are experiencing severe anxiety or other mental health concerns, please consult a qualified healthcare professional.]</p></div></details>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="flex: 1 0 auto; background: #f5f0e8; padding: 64px 24px 48px">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div class="split" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<a href="../" style="display: block; line-height: 0"><img src="../assets/images/logo-black.webp" alt="Liis Peetermann" style="display: block; width: 190px; height: auto"></a>
+<div class="foot" style="display: flex; flex-wrap: wrap; gap: 72px; row-gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 12px"><a href="https://calendly.com/lpeetermann/session" target="_blank" rel="noopener">Book a session</a><a href="../about/">About</a><a href="../blog/">Blog</a><a href="../contact/">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><a href="../faq/">FAQ</a><a href="../payments/">Payments</a><a href="../giftsession/">Gift a Session</a></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><a href="../privacy-policy/">Privacy Policy</a><a href="../cookie-policy/">Cookie Policy</a><a href="#" data-cookie-settings>Cookie settings</a><a href="../terms-of-service/">Terms of Service</a></div>
+</div>
+</div>
+<div id="mlb2-48970971" class="sub-form ml-form-embedContainer ml-subscribe-form ml-subscribe-form-48970971" style="max-width: 360px">
+<!-- NEWSLETTER: MailerLite form (account 1984183, form 205003947951261183). Styling lives in style.css, the MailerLite script and thank-you message in main.js. -->
+<div class="ml-form-align-left">
+<div class="ml-form-embedWrapper embedForm">
+<div class="ml-form-embedBody ml-form-embedBodyDefault row-form" style="display: flex; flex-direction: column; gap: 20px">
+<h3 class="serif" style="margin: 0; font-size: 24px">Subscribe to articles &amp; offers</h3>
+<form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/1984183/forms/205003947951261183/subscribe" data-code="" method="post" target="_blank" style="display: flex; flex-direction: column; gap: 20px; margin: 0">
+<div class="ml-form-formContent">
+<div class="ml-form-fieldRow ml-last-item">
+<div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
+<label for="lp-email" class="sr-only" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email Address</label>
+<input id="lp-email" aria-label="email" aria-required="true" type="email" class="form-control" data-inputmask="" name="fields[email]" placeholder="Email Address" autocomplete="email" style="display: block; width: 100%; box-sizing: border-box; height: 52px; padding: 0 18px; border: 1px solid #d9d1c4; border-radius: 0; background: #ffffff; font-family: inherit; font-size: 15px; color: #1c1c1c">
+</div>
+</div>
+</div>
+<input type="hidden" name="ml-submit" value="1">
+<div class="ml-form-embedSubmit">
+<button type="submit" class="btn primary" style="border: 0; cursor: pointer">Sign up</button>
+<button disabled="disabled" style="display: none" type="button" class="btn loading" style="border: 0; opacity: 0.6">Signing up…</button>
+</div>
+<input type="hidden" name="anticsrf" value="true">
+</form>
+</div>
+<div class="ml-form-successBody row-success" style="display: none; flex-direction: column; gap: 20px">
+<h3 class="serif" style="margin: 0; font-size: 24px">Thank you</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6">You’re now subscribed. New articles and offers will arrive in your inbox.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; font-style: italic">This service provides educational and wellness-oriented guidance. It is not medical or psychological care and does not diagnose, treat or prevent medical or mental health conditions. It does not replace consultation with a qualified healthcare professional.</p>
+</div>
+</footer>
+</div>
+</body>
+</html>

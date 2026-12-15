@@ -1,70 +1,152 @@
-# travelbahia.com
+# liispeetermann.com — website files
 
-A fast, image-led static travel site about Bahia, Brazil, written for U.S. travelers and set up for Google and AI search.
+A complete, static version of the Liis Peetermann website, ready to host for free on **GitHub Pages**. No build tools, no code to compile: every page is plain HTML, one shared stylesheet and one small script.
 
-## Build & preview (macOS, nothing to install)
+---
 
-```bash
-./build.sh    # regenerates the website in this folder after you edit anything in src/
+## 1. Folder structure
+
+```
+liispeetermann-website/
+├── index.html                  →  /                    (Home)
+├── giftsession/index.html      →  /giftsession/        (Gift a Session)
+├── about/index.html            →  /about/
+├── contact/index.html          →  /contact/
+├── payments/index.html         →  /payments/
+├── faq/index.html              →  /faq/
+├── blog/index.html             →  /blog/               (all articles)
+├── blog/sample-post/index.html →  /blog/sample-post/   (template for one article)
+├── privacy-policy/index.html   →  /privacy-policy/
+├── cookie-policy/index.html    →  /cookie-policy/
+├── terms-of-service/index.html →  /terms-of-service/
+├── 404.html                    →  shown for any address that doesn't exist
+├── assets/
+│   ├── css/style.css           →  all colours, fonts, spacing and mobile layout
+│   ├── js/main.js              →  mobile menu, FAQ accordion, contact form → email
+│   ├── js/animations.js        →  parallax photos and fade-in-on-scroll effects
+│   └── images/                 →  all photos, logos, QR codes and the favicon
+├── sitemap.xml                 →  list of pages for Google
+├── robots.txt                  →  tells search engines where the sitemap is
+├── .nojekyll                   →  tells GitHub to serve the files exactly as they are
+└── README.md                   →  this guide
 ```
 
-The built website lives at the **top level of this folder** (`index.html`, `blog/`, `destinations/`, `photos/`, `CNAME`…), right next to the source folders — ready for GitHub Pages ("Deploy from a branch", folder `/ (root)`). Pages use clean URLs (`/destinations/salvador`, no `index.html`), which GitHub Pages serves from `destinations/salvador.html`. To preview locally, run `perl tools/serve.pl 8081` and open http://localhost:8081 (double-clicking the files no longer works with clean links). When you copy the build to your GitHub folder, replace the whole `destinations/`, `blog/` and `stays/` folders and delete the old `about/`, `collaborations/` and `privacy/` folders, so no outdated copies are left behind.
+Each page lives in its own folder as `index.html`. That is what gives you clean addresses like `liispeetermann.com/about/` instead of `about.html`.
 
-- Source folders (never touched by the build): `src/`, `public/`, `tools/`, `originals/`, `build.sh`, `build-node.js`, `README.md`.
-- Everything else at the top level is generated. The build only replaces files listed in the hidden `.generated` file, so your source and git files are safe.
-- `CNAME` tells GitHub Pages to serve the site at travelbahia.com.
-- If you have Node.js, `node build-node.js` does the same build.
-- **Preview everything in your browser:** double-click `preview.command` in this folder. It rebuilds the site, starts a local server and opens http://localhost:8081. Keep its window open while you browse; close it to stop. (Same thing by hand: `./build.sh` then `perl tools/serve.pl 8081`.)
+**Important:** keep the folder structure exactly as it is. The pages link to each other and to `assets/` with relative paths, so moving or renaming a file will break links or images.
 
-## Where things live
+---
 
-| What | File |
-|---|---|
-| Site name, author, disclosure, analytics, verification | `src/config.js` |
-| Destinations (Salvador, Morro de São Paulo, Chapada…) | `src/content-destinations.js` |
-| Journal articles | `src/content-articles.js` |
-| Hotel and pousada (affiliate) guides | `src/content-stays.js` |
-| Learn Portuguese app (phrases by topic, grammar lessons) | `src/content-learn.js` → page at `/learnportuguese`, app code in `public/assets/js/learn.js`, styles in `public/assets/css/learn.css` |
-| Learn Portuguese audio (Amazon Polly recordings) | run `tools/make-audio.sh` after adding phrases — see the top of that script; files go to `public/assets/audio/` |
-| Photo library + which photo goes where | `src/photos.js` |
-| Interactive map | `src/art.js` (`bahiaMap`) |
-| Page templates + JSON-LD structured data | `src/templates.js` |
-| Sitemap, robots, llms.txt | `src/build.js` |
-| Styles / interactions | `public/assets/css/site.css`, `public/assets/js/site.js` |
+## 2. Upload to GitHub (no coding needed)
 
-## Imagery
+### Step 1 — Create a GitHub account
+Go to https://github.com and sign up (free).
 
-Every image is a real photograph, listed in `src/photos.js` along with where each one is used. The photos come from Unsplash, which allows free commercial use. They load from Unsplash's CDN at sizes from 640 to 2400px, and every photographer is credited on the page. A subtle film-grain overlay gives them a richer look.
+### Step 2 — Create a repository
+1. Click **+** (top right) → **New repository**.
+2. Name it, e.g. `liispeetermann-website`.
+3. Set it to **Public** (GitHub Pages is free for public repositories).
+4. Leave everything else unticked and click **Create repository**.
 
-To use your own photo or an AI-generated one:
+### Step 3 — Upload the files
+1. Unzip `liispeetermann-website.zip` on your computer.
+2. In your new repository, click **uploading an existing file** (or **Add file → Upload files**).
+3. Open the unzipped `liispeetermann-website` folder, select **everything inside it** (all folders and files, not the outer folder itself) and drag it into the browser window.
+   - On a Mac, press `Cmd + Shift + .` in Finder to show the hidden `.nojekyll` file so it gets uploaded too.
+4. Scroll down and click **Commit changes**.
 
-1. Put the file in `public/photos/`.
-2. Add it to `PHOTOS`, for example `MY1: ['/photos/morro-sunset.jpg', 'Your Name', 'Sunset over Segunda Praia']`.
-3. Use `MY1` in `PHOTO_ASSIGN`.
+Check that `index.html` sits at the top level of the repository (not inside another folder).
 
-`imagePrompt` in each destination is a ready-made prompt for a photorealistic AI image generator.
+### Step 4 — Turn on GitHub Pages
+1. In the repository, go to **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **Deploy from a branch**.
+3. Branch: **main**, folder: **/ (root)** → **Save**.
+4. After 1–2 minutes the page shows your address, e.g. `https://YOUR-USERNAME.github.io/liispeetermann-website/`.
 
-Share previews: pages use a 1200×630 crop of each hero photo as the image shown when links are shared, so link previews already work.
+Open it and click through the pages to check everything works.
 
-## Affiliate hotel slots
+---
 
-In `src/content-stays.js`, replace each `placeholder: true` hotel with a real property: set `name`, `blurb`, `photo` and the affiliate `url`, then remove `placeholder`. While any placeholder remains, that page stays **noindex** and out of the sitemap. Affiliate links automatically get `rel="sponsored nofollow"`, and the FTC disclosure is built in.
+## 3. Connect your own domain (liispeetermann.com)
 
-## SEO and AI-search checklist
+Your domain is currently connected to Squarespace. Only do this step when you're ready to switch the live site over.
 
-Already built in: a canonical URL on every page, Open Graph and Twitter tags, `hreflang en-us`, and JSON-LD (Organization, WebSite, TouristDestination, BlogPosting, FAQPage, BreadcrumbList, ItemList). Also included: a "Quick answer" box and FAQ on every guide, an image sitemap, `robots.txt` that explicitly welcomes GPTBot, ClaudeBot, PerplexityBot and Google-Extended, plus `llms.txt` and `llms-full.txt`. Pages are fast static HTML with no framework.
+### In GitHub
+1. **Settings → Pages → Custom domain** → enter `www.liispeetermann.com` → **Save**.
+2. Once the DNS check passes, tick **Enforce HTTPS**.
 
-Still for you to do:
-- [ ] Replace "The TravelBahia Team" in `config.js` with your real name and bio, and write your story on the About page (first-hand experience is the strongest ranking signal for travel).
-- [ ] Add your own travel photos, which helps E-E-A-T.
-- [ ] Verify the domain in Google Search Console and Bing Webmaster Tools (add the codes in `config.js`), then submit `/sitemap.xml`.
-- [x] Newsletter: connected to MailerLite (form action in `templates.js` → `footer()`).
-- [ ] Analytics: paste a Google Analytics 4 ID (`G-…`) into `analytics.ga4` in `src/config.js` (or a domain into `plausibleDomain` for Plausible), then run `./build.sh`. The privacy page updates itself to match.
-- [ ] Create a `hello@travelbahia.com` mailbox.
-- [ ] Re-check visa, health and safety facts before launch and whenever rules change.
+### At your domain provider (where liispeetermann.com is registered, e.g. Squarespace Domains)
+Remove the old Squarespace website records, then add:
 
-## Prices in R$ and US$
+| Type  | Host / Name | Value                      |
+|-------|-------------|----------------------------|
+| A     | @           | 185.199.108.153            |
+| A     | @           | 185.199.109.153            |
+| A     | @           | 185.199.110.153            |
+| A     | @           | 185.199.111.153            |
+| CNAME | www         | YOUR-USERNAME.github.io    |
 
-Write prices in reais only (e.g. `R$150–175`). At build time every R$ amount on the site automatically gets its dollar equivalent, e.g. `R$150–175 (~US$25–30)`. When the exchange rate moves, update `usdRate` (and `usdRateDate`) in `src/config.js` and run `./build.sh`.
+DNS changes can take a few minutes up to 24–48 hours. Check GitHub's current guide before changing records: https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site
 
-Accommodation price ranges per area live in `STAY_PRICES` at the bottom of `src/content-destinations.js`.
+> The custom 404 page uses links that start from the site root, so it works fully once the custom domain is connected.
+
+---
+
+## 4. Things to set up before going live
+
+1. **Contact form.** Messages go to your Google Form "Liis Peetermann Website Contact Form" and are saved in its linked Google Sheet. To get an email for each message, open the form → **Responses** → ⋮ → **Get email notifications for new responses**. If you add, remove or rename questions in the Google Form, the field names in `contact/index.html` (`entry.…`) need updating to match.
+2. **Newsletter sign-up (footer).** Connected to MailerLite (form 205003947951261183). After going live, sign up once with your own email to check it arrives.
+3. **Gift a session buttons** currently go to the Contact page. When you have a gift checkout (e.g. a Stripe payment link or gift card), replace the links on `giftsession/index.html`, `index.html` and the top banner.
+4. **Cookie banner.** Done. `assets/js/cookie-consent.js` shows a banner (Reject all / Accept all / Customize) and saves the choice for 12 months. The `<head>` of every page sets Google Consent Mode defaults to "denied" before Google Tag Manager (GTM-NH49NHGP) loads. Google tags in GTM follow consent automatically. For non-Google tags (e.g. Meta Pixel), fire them on the custom event `cookie_consent_update` with the Data Layer variable `consent_marketing` (or `consent_analytics`) equal to `true`. To ask every visitor again, raise `VERSION` in the JS file and the `c.v===1` check in each page's `<head>`. Footer link "Cookie settings" reopens the banner.
+5. **Payments.** The Stripe *Buy* button and both QR codes point to your existing Stripe and Wise links. Scan both QR codes once to double-check.
+
+---
+
+## 5. How to edit later
+
+You can edit any file directly on GitHub: open the file → click the **pencil icon** → make the change → **Commit changes**. The live site updates within a minute or two.
+
+- **Text:** open the page's `index.html` and edit the words between the tags.
+- **Prices:** search for `€189` and `€69` in `index.html` and `giftsession/index.html`.
+- **Holiday banner:** the dark red bar at the top of every page is marked `<!-- GIFT BAR -->`. Delete that block from each page after the holidays.
+- **Photos:** upload a new image into `assets/images/` with the same file name to replace one everywhere. Export photos as **sRGB JPEG** (about 2000–2400 px wide) so the colours stay true and don't look faded.
+- **Colours and fonts:** in `assets/css/style.css`. The deep red is `#4e1414`, the beige backgrounds are `#f5f0e8` and `#fbf7f2`, headlines use **Castoro** and body text uses **Inter** (both from Google Fonts).
+
+The header and footer are repeated on every page. If you change a menu or footer link, update it on all nine pages plus `404.html`.
+
+---
+
+## 6. Scroll animations
+
+`assets/js/animations.js` adds the motion across every page:
+
+- **Parallax photos:** the full-width photo strips and the large hero photos drift more slowly than the page as you scroll, which gives depth.
+- **Hero text:** the headline fades in on load, then gently floats and fades as you scroll past the hero.
+- **Reveal on scroll:** headings, paragraphs, cards, testimonials and the footer fade up into place as they come into view. Items side by side appear one after another.
+- **Photos inside sections:** they settle from a slight zoom as they appear.
+
+Visitors whose device is set to "reduce motion" see the site without animations.
+
+**To tune it:** in `animations.js`, change `speed: 0.18` (photo strips) or `speed: 0.28` (hero) to adjust the parallax strength. In `style.css`, the `.reveal` rules set the fade distance and timing. **To turn all animations off:** delete the `animations.js` line from the `<head>` of each page.
+
+---
+
+## 7. Preview on your own computer (optional)
+
+Because links point to folders (e.g. `about/`), double-clicking `index.html` opens the homepage but some links won't open in the browser. To preview the whole site locally, open a terminal in the folder and run:
+
+```
+python3 -m http.server 8000
+```
+
+Then visit http://localhost:8000.
+
+---
+
+## 8. Adding a blog post
+
+1. Copy the folder `blog/sample-post/` and rename the copy, e.g. `blog/warming-foods/`. The folder name becomes the web address (`liispeetermann.com/blog/warming-foods/`), so use lowercase words joined by hyphens.
+2. In the new `index.html`, replace the title (in `<title>`, the meta description and the `<h1>`), the topic label, the date, the photos and the text. Update the canonical and share links to the new address.
+3. On `blog/index.html`, copy one `<a class="post-card" …>` block, point its `href` to the new folder and fill in the photo, topic, title and summary. The `data-cat` value decides which topic filter shows it (nutrition, sleep, nervous-system or tibetan-medicine).
+4. Move your newest article into the *Latest article* block at the top of `blog/index.html`.
+5. Add the new address to `sitemap.xml`.
