@@ -55,7 +55,16 @@
   const synth = window.speechSynthesis;
   let voices = [];
   const loadVoices = () => { voices = synth ? synth.getVoices() : []; };
-  if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
+  if (synth) { loadVoices(); synth.addEventListener ? synth.addEventListener('voiceschanged', loadVoices) : (synth.onvoiceschanged = loadVoices); }
+  /* Browsers load their voice list a moment after the page opens. Speaking before that falls back to the
+     system default voice, so every phrase waits (up to 3 s) until the list is there. */
+  const voicesReady = () => new Promise((resolve) => {
+    if (!synth) return resolve();
+    loadVoices(); if (voices.length) return resolve();
+    const t0 = Date.now();
+    const poll = () => { loadVoices(); if (voices.length || Date.now() - t0 > 3000) resolve(); else setTimeout(poll, 50); };
+    poll();
+  });
   /* choose the most natural voice the browser offers: neural "Natural"/"Online" voices (Edge), Google voices
      (Chrome), then Premium/Enhanced system voices, then anything for the language except novelty voices */
   const NOVELTY = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley)\b/i;
@@ -76,11 +85,16 @@
     if (v.localService === false) s += 5;
     return s;
   };
+  /* the chosen voice is locked for the whole visit, so every phrase sounds the same */
+  const chosen = {};
   const pick = (lang) => {
+    if (chosen[lang]) { const same = voices.find((v) => v.voiceURI === chosen[lang] || v.name === chosen[lang]); if (same) return same; }
     let best = null, top = -1;
     voices.forEach((v) => { const sc = voiceScore(v, lang); if (sc > top) { top = sc; best = v; } });
+    if (best) chosen[lang] = best.voiceURI || best.name;
     return best;
   };
+  if (synth) voicesReady().then(() => { pick('pt'); pick('en'); });
   /* Recorded audio (Amazon Polly neural voices, made by tools/make-audio.sh) plays when available;
      otherwise the browser's own voice is used. Keys must match tools/audio-list.js exactly. */
   const spokenText = (text) => String(text).replace(/\s*\([^)]*\)/g, '').replace(/ \/ /g, ', ').replace(/\s+/g, ' ').trim();
@@ -89,6 +103,7 @@
   const speak = (text, lang) => {
     if (player) { player.pause(); player = null; }
     if (synth) synth.cancel();
+    speakId++;
     const key = audioKey(text, lang);
     if (window.LEARN_AUDIO && window.LEARN_AUDIO[lang + '/' + key]) {
       player = new Audio(`assets/audio/${lang}/${key}.mp3`);
@@ -97,12 +112,20 @@
     }
     browserSpeak(text, lang);
   };
-  const browserSpeak = (text, lang) => {
+  let speakId = 0, keep = null;
+  const browserSpeak = async (text, lang, retry) => {
     if (!synth) return;
+    const id = ++speakId;
+    await voicesReady();
+    await new Promise((r) => setTimeout(r, 40)); // Chrome can drop a phrase spoken right after cancel()
+    if (id !== speakId) return; // a newer phrase was requested meanwhile
+    const v = pick(lang);
     const u = new SpeechSynthesisUtterance(spokenText(text));
-    const v = pick(lang); if (v) u.voice = v;
-    u.lang = lang === 'pt' ? 'pt-BR' : 'en-US';
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = lang === 'pt' ? 'pt-BR' : 'en-US';
     u.rate = lang === 'pt' ? 0.92 : 1;
+    /* online voices occasionally fail on a phrase: try the same voice once more instead of going silent */
+    u.onerror = (ev) => { if (!retry && id === speakId && !/interrupted|canceled/.test(ev.error || '')) browserSpeak(text, lang, true); };
+    keep = u; // stops Chrome from garbage-collecting the phrase mid-sentence
     synth.speak(u);
   };
   const canSpeak = !!(synth || window.LEARN_AUDIO);
@@ -298,7 +321,7 @@
     if (res !== 'wrong') { s.right++; addXP(10); }
     form.classList.add(res === 'wrong' ? 'is-wrong' : 'is-right');
     const full0 = e.q.includes('___') ? e.q.replace('___', shown) : shown; const full = full0.charAt(0).toUpperCase() + full0.slice(1);
-    fb.innerHTML = `${res === 'right' ? '<p class="lc-ok"><b>Correct!</b></p>' : res === 'accent' ? `<p class="lc-ok"><b>Correct — mind the accents:</b> ${esc(shown)}</p>` : `<p class="lc-bad"><b>${skip ? 'Here’s the answer:' : 'Not quite.'}</b> The answer is <b>${esc(shown)}</b></p>`}<p class="lc-why">${esc(e.why)}</p><p class="lc-full">${esc(full.replace(/\s*\([^)]*\)\s*$/, ''))} ${speakBtn(full.replace(/\s*\([^)]*\)\s*$/, ''), 'pt')}</p>`;
+    fb.innerHTML = `${res === 'right' ? '<p class="lc-ok"><b>Correct!</b></p>' : res === 'accent' ? `<p class="lc-ok"><b>Correct — mind the accents:</b> ${esc(shown)}</p>` : `<p class="lc-bad"><b>${skip ? 'Here’s the answer:' : 'Not quite.'}</b> The answer is <b>${esc(shown)}</b></p>`}<p class="lc-why">${esc(e.why)}</p><p class="lc-full">${esc(full.replace(/\s*\([^)]*\)\s*$/, ''))} ${speakBtn(full.replace(/\s*\([^)]*\)\s*$/, ''), 'pt')}</p>${e.en ? `<p class="lc-meaning">${esc(e.en)}</p>` : ''}`;
     const btn = $('[data-check]'); btn.hidden = false; btn.textContent = s.i + 1 < s.deck.length ? 'Next →' : 'See results'; btn.focus();
   }
 

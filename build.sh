@@ -8,7 +8,7 @@
 set -e
 cd "$(dirname "$0")"
 ROOT="$(pwd)"
-SRC="src/config.js src/art.js src/content-destinations.js src/content-articles.js src/content-stays.js src/content-learn.js src/content-learn-practice.js src/photos.js src/templates.js src/build.js"
+SRC="src/config.js src/art.js src/content-destinations.js src/content-articles.js src/content-stays.js src/content-learn.js src/content-learn-practice.js src/content-learn-en.js src/photos.js src/templates.js src/build.js"
 TMPJS="$(mktemp -t travelbahia).js"
 OUT="$(mktemp -d -t travelbahia-site)"
 

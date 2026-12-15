@@ -187,3 +187,6 @@ a.lc-card:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -26px rgb
 .lc-verb-body table { max-width: 420px; }
 .lc-verb-tip { font-size: .92rem; background: #fff8e8; border-radius: 10px; padding: .6rem .8rem; }
 .lc-set p { margin: .1rem 0 .4rem; font-size: .9rem; color: var(--ink-2); }
+
+/* English meaning under the full Portuguese sentence in grammar practice */
+.lc-meaning { margin: -.35rem 0 0; font-size: .95rem; font-style: italic; color: var(--ink-2); }

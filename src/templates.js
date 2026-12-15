@@ -157,10 +157,10 @@ ${footer()}
 
   function gallery(keys, heading, cls = '') {
     if (!keys || !keys.length) return '';
-    return `<section class="gallery-wrap reveal" aria-label="${esc(heading)}"><h2>${heading}</h2><div class="gallery ${cls}">${keys.map((k, i) => `<figure class="g g-${i}">${img(k, { sizes: '(min-width: 900px) 40vw, 100vw' })}<figcaption>${PH.alt(k)} · ${PH.credit(k)}</figcaption></figure>`).join('')}</div></section>`;
+    return `<section class="gallery-wrap reveal" aria-label="${esc(heading)}"><h2>${heading}</h2><div class="gallery ${cls}">${keys.map((k, i) => `<figure class="g g-${i}">${img(k, { sizes: '(min-width: 900px) 40vw, 100vw' })}<figcaption>${PH.alt(k)} <span class="credit-inline">· ${PH.credit(k)}</span></figcaption></figure>`).join('')}</div></section>`;
   }
   function figure(key) {
-    return `<figure class="inline-photo reveal-clip">${img(key, { sizes: '(min-width: 900px) 900px, 100vw' })}<figcaption>${PH.alt(key)} · ${PH.credit(key)}</figcaption></figure>`;
+    return `<figure class="inline-photo reveal-clip">${img(key, { sizes: '(min-width: 900px) 900px, 100vw' })}<figcaption>${PH.alt(key)} <span class="credit-inline">· ${PH.credit(key)}</span></figcaption></figure>`;
   }
 
   /* photos that belong to a specific section (src/photos.js → SECTION_PHOTOS) */
